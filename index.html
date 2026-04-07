@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Media Pembelajaran Interaktif – Konsep Dasar Ilmu Sejarah</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT PASTEL PALETTE ── */
+:root{
+  --bg:#fdf6ee;
+  --surf:#ffffff;
+  --surf2:#fef9f3;
+  --border:#e8d8c4;
+  --border2:#d4b896;
+
+  /* Pastel accent colors */
+  --rose:#e8a4a4;
+  --rose-d:#c97a7a;
+  --rose-bg:#fff0f0;
+  --amber:#e8c46a;
+  --amber-d:#c9993a;
+  --amber-bg:#fffbeb;
+  --sage:#7ec8a4;
+  --sage-d:#4a9e7a;
+  --sage-bg:#f0fbf5;
+  --sky:#7ab8e8;
+  --sky-d:#4a8ec9;
+  --sky-bg:#f0f7ff;
+  --lavender:#b8a4e8;
+  --lavender-d:#8a7ac9;
+  --lavender-bg:#f5f0ff;
+  --peach:#e8b48a;
+  --peach-d:#c98a5a;
+  --peach-bg:#fff5ee;
+
+  /* Header */
+  --hdr1:#6b3f6b;
+  --hdr2:#8a5a8a;
+
+  --text:#3d2b1f;
+  --text2:#6b5044;
+  --text3:#a0877a;
+
+  --h:54px;
+  --fbase:14px;
+  --radius:12px;
+}
+@media(max-width:768px){:root{--fbase:13px;--h:48px;}}
+@media(min-width:1400px){:root{--fbase:15px;}}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;flex-direction:column;
+}
+
+/* ── BACKGROUND TEXTURE ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 0% 0%,rgba(232,164,164,0.12) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 100%,rgba(184,164,232,0.10) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(232,196,106,0.05) 0%,transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(168,120,80,0.04) 48px),
+    repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(168,120,80,0.04) 48px);
+}
+
+/* ══ LOADING SCREEN ══ */
+#loadScreen{
+  position:fixed;inset:0;z-index:99999;
+  background:linear-gradient(135deg,#6b3f6b 0%,#8a5a8a 40%,#b87ab8 75%,#d4a0d4 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;transition:opacity .7s ease;
+}
+#loadScreen.hide{opacity:0;pointer-events:none;}
+.load-logo-wrap{font-size:64px;margin-bottom:16px;animation:floatLogo 2.5s ease-in-out infinite;}
+@keyframes floatLogo{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.load-title{font-family:'Lora',serif;font-size:clamp(20px,3vw,32px);font-weight:700;color:#fff;text-align:center;margin-bottom:4px;letter-spacing:0.02em;}
+.load-sub{font-family:'Nunito',sans-serif;font-size:clamp(11px,1.3vw,14px);color:rgba(255,255,255,0.8);letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-bottom:28px;}
+.load-bar-wrap{width:clamp(240px,30vw,360px);height:8px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden;margin-bottom:8px;}
+.load-bar-slide{height:100%;width:0%;background:linear-gradient(90deg,#ffd6a5,#ffb3c6,#c8b6ff);border-radius:8px;transition:width .1s linear;}
+.load-percent{font-family:'JetBrains Mono',monospace;font-size:clamp(13px,1.4vw,16px);color:#fff;font-weight:700;margin-bottom:10px;text-align:center;}
+.load-status{font-size:clamp(11px,1.2vw,13px);color:rgba(255,255,255,0.75);margin-bottom:28px;min-height:18px;text-align:center;}
+#btnMulai{
+  display:none;
+  background:linear-gradient(135deg,#e8a4a4,#e8c46a);
+  color:#fff;border:none;border-radius:12px;
+  padding:12px 36px;
+  font-family:'Nunito',sans-serif;font-size:clamp(13px,1.5vw,16px);font-weight:800;
+  cursor:pointer;letter-spacing:.04em;
+  box-shadow:0 6px 24px rgba(0,0,0,.25);
+  animation:btnPop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+  transition:transform .2s,box-shadow .2s;
+  touch-action:manipulation;
+}
+#btnMulai:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 32px rgba(0,0,0,.3);}
+@keyframes btnPop{from{opacity:0;transform:scale(0.6);}to{opacity:1;transform:scale(1);}}
+@keyframes fu{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+
+/* ══ HEADER ══ */
+header{
+  position:relative;z-index:10;height:var(--h);flex-shrink:0;
+  background:linear-gradient(135deg,var(--hdr1),var(--hdr2));
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;padding:0 14px;gap:10px;
+  box-shadow:0 3px 14px rgba(107,63,107,0.4);
+}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.logo-icon{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.logo-text{font-family:'Lora',serif;font-size:clamp(15px,1.8vw,20px);font-weight:700;color:#fff;line-height:1.1;}
+.logo-sub{font-size:9.5px;color:rgba(255,255,255,0.7);font-family:'Nunito',sans-serif;letter-spacing:.04em;}
+
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;justify-content:flex-end;}
+nav::-webkit-scrollbar{display:none;}
+
+.nb{
+  position:relative;background:none;border:none;
+  color:rgba(255,255,255,0.7);cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:clamp(11px,1.3vw,13.5px);font-weight:700;
+  padding:0 11px;height:var(--h);white-space:nowrap;
+  transition:color .2s;display:flex;align-items:center;gap:5px;
+  touch-action:manipulation;
+}
+.nb-icon{font-size:15px;}
+.nb::after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:3px;background:#ffd6a5;transform:scaleX(0);transition:transform .22s;border-radius:3px 3px 0 0;}
+.nb:hover{color:rgba(255,255,255,0.95);}
+.nb.active{color:#fff;}
+.nb.active::after{transform:scaleX(1);}
+
+/* Hamburger */
+#menuToggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:#fff;flex-shrink:0;touch-action:manipulation;}
+#menuToggle svg{display:block;}
+
+@media(max-width:640px){
+  header{flex-wrap:nowrap;padding:0 10px;}
+  .logo-text{font-size:15px;}
+  .logo-sub{display:none;}
+  #menuToggle{display:flex;align-items:center;justify-content:center;margin-left:auto;}
+  nav{
+    display:none;flex-direction:column;
+    position:fixed;top:var(--h);right:0;left:0;z-index:999;
+    background:linear-gradient(180deg,#6b3f6b,#8a5a8a);
+    border-bottom:1px solid rgba(255,255,255,.15);
+    box-shadow:0 8px 28px rgba(0,0,0,.35);
+    overflow:visible;gap:0;flex:none;
+  }
+  nav.open{display:flex;}
+  .nb{height:50px;width:100%;text-align:left;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;display:flex;align-items:center;gap:10px;}
+  .nb::after{display:none;}
+  .nb.active{background:rgba(255,255,255,.1);}
+}
+
+/* ══ APP CONTAINER ══ */
+#app{position:relative;z-index:1;flex:1;overflow:hidden;display:flex;flex-direction:column;}
+.page{display:none;flex:1;overflow:hidden;}
+.page.active{display:flex;flex-direction:column;animation:fu .25s ease;}
+.scroll{flex:1;overflow-y:auto;padding:10px 14px 14px;}
+.scroll::-webkit-scrollbar{width:5px;}
+.scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* ── CARD BASE ── */
+.card{
+  background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:8px;
+  transition:border-color .2s,box-shadow .2s,transform .18s;
+  box-shadow:0 2px 8px rgba(107,63,107,0.06);
+}
+.card:hover{border-color:var(--border2);box-shadow:0 4px 16px rgba(107,63,107,0.10);}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.ci{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ci.rose{background:var(--rose-bg);}
+.ci.amber{background:var(--amber-bg);}
+.ci.sage{background:var(--sage-bg);}
+.ci.sky{background:var(--sky-bg);}
+.ci.lav{background:var(--lavender-bg);}
+.ci.peach{background:var(--peach-bg);}
+.ct{font-family:'Lora',serif;font-size:clamp(13px,1.5vw,16px);font-weight:700;color:var(--hdr1);}
+.card p{font-size:clamp(12px,1.3vw,14px);line-height:1.75;color:var(--text2);margin-bottom:6px;}
+.card p:last-child{margin-bottom:0;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:560px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+@media(max-width:720px){.three-col{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.three-col{grid-template-columns:1fr;}}
+
+/* ── HERO BANNER ── */
+.hero{
+  background:linear-gradient(135deg,var(--hdr1),var(--hdr2),#c890c8);
+  border-radius:var(--radius);padding:12px 18px;margin-bottom:8px;
+  display:flex;align-items:center;gap:20px;position:relative;overflow:hidden;
+  flex-shrink:0;box-shadow:0 4px 20px rgba(107,63,107,0.25);
+}
+.hero::before{content:'📜';position:absolute;right:16px;top:-6px;font-size:70px;opacity:.08;pointer-events:none;}
+.h-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:3px;}
+.h-title{font-family:'Lora',serif;font-size:clamp(14px,2.2vw,20px);font-weight:700;color:#fff;line-height:1.25;}
+.h-desc{font-size:11px;color:rgba(255,255,255,0.8);line-height:1.55;max-width:500px;margin-top:4px;}
+
+/* ── CHIPS ── */
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0;}
+.chip{border-radius:20px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap;}
+.chip-rose{background:var(--rose-bg);border:1.5px solid var(--rose);color:var(--rose-d);}
+.chip-amber{background:var(--amber-bg);border:1.5px solid var(--amber);color:var(--amber-d);}
+.chip-sage{background:var(--sage-bg);border:1.5px solid var(--sage);color:var(--sage-d);}
+.chip-sky{background:var(--sky-bg);border:1.5px solid var(--sky);color:var(--sky-d);}
+.chip-lav{background:var(--lavender-bg);border:1.5px solid var(--lavender);color:var(--lavender-d);}
+
+/* ── OLIST ── */
+.olist{list-style:none;}
+.olist li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(12px,1.3vw,14px);color:var(--text2);line-height:1.65;padding:5px 0;border-bottom:1px solid var(--border);}
+.olist li:last-child{border-bottom:none;}
+.olist li::before{content:'❧';color:var(--rose);font-size:13px;margin-top:1px;flex-shrink:0;}
+
+/* ── INFO BOX ── */
+.infobox{border-radius:9px;padding:9px 13px;margin:7px 0;font-size:clamp(12px,1.2vw,13.5px);line-height:1.6;}
+.infobox.rose{background:var(--rose-bg);border:1.5px solid var(--rose);color:var(--rose-d);}
+.infobox.amber{background:var(--amber-bg);border:1.5px solid var(--amber);color:var(--amber-d);}
+.infobox.sage{background:var(--sage-bg);border:1.5px solid var(--sage);color:var(--sage-d);}
+.infobox.sky{background:var(--sky-bg);border:1.5px solid var(--sky);color:var(--sky-d);}
+.infobox.lav{background:var(--lavender-bg);border:1.5px solid var(--lavender);color:var(--lavender-d);}
+
+/* ── BUTTONS ── */
+.btn{border:none;border-radius:8px;padding:8px 18px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;touch-action:manipulation;display:inline-flex;align-items:center;gap:6px;}
+.btn-rose{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;box-shadow:0 3px 10px rgba(232,164,164,0.5);}
+.btn-rose:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,164,164,0.6);}
+.btn-sage{background:linear-gradient(135deg,var(--sage),var(--sage-d));color:#fff;box-shadow:0 3px 10px rgba(126,200,164,0.5);}
+.btn-sage:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(126,200,164,0.6);}
+.btn-sky{background:linear-gradient(135deg,var(--sky),var(--sky-d));color:#fff;box-shadow:0 3px 10px rgba(122,184,232,0.5);}
+.btn-sky:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(122,184,232,0.6);}
+.btn-lav{background:linear-gradient(135deg,var(--lavender),var(--lavender-d));color:#fff;box-shadow:0 3px 10px rgba(184,164,232,0.5);}
+.btn-lav:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(184,164,232,0.6);}
+.btn-amber{background:linear-gradient(135deg,var(--amber),var(--amber-d));color:#fff;box-shadow:0 3px 10px rgba(232,196,106,0.5);}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(232,196,106,0.6);}
+.btn-outline{background:transparent;border:1.5px solid var(--border2);color:var(--text2);}
+.btn-outline:hover{border-color:var(--hdr2);color:var(--hdr1);background:var(--lavender-bg);}
+
+/* ── QUIZ / EVALUASI ── */
+.qnav-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:8px;flex-shrink:0;box-shadow:0 2px 8px rgba(107,63,107,0.06);}
+.qprog{display:flex;gap:4px;flex-wrap:wrap;}
+.qprog-dot{width:26px;height:26px;border-radius:6px;border:1.5px solid var(--border);background:var(--surf2);font-size:10px;font-weight:700;color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;touch-action:manipulation;}
+.qprog-dot.answered{border-color:var(--sage);color:var(--sage-d);background:var(--sage-bg);}
+.qprog-dot.current{background:var(--hdr1);color:#fff;border-color:var(--hdr1);}
+.q-card{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;flex:1;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(107,63,107,0.06);}
+.qnum{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rose-d);letter-spacing:.1em;margin-bottom:5px;}
+.qtext{font-size:clamp(13px,1.5vw,15px);color:var(--text);line-height:1.6;font-weight:600;margin-bottom:12px;}
+.opts{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.opt{display:flex;align-items:flex-start;gap:9px;background:var(--surf2);border:1.5px solid var(--border);border-radius:9px;padding:9px 13px;cursor:pointer;transition:all .18s;font-size:clamp(12px,1.3vw,13.5px);color:var(--text2);touch-action:manipulation;}
+.opt:hover{border-color:var(--lavender);background:var(--lavender-bg);color:var(--text);}
+.opt input{margin-top:2px;accent-color:var(--hdr1);cursor:pointer;flex-shrink:0;}
+.opt.sel{border-color:var(--sky);background:var(--sky-bg);color:var(--sky-d);}
+.opt.correct{background:var(--sage-bg);border-color:var(--sage);color:var(--sage-d);}
+.opt.wrong{background:var(--rose-bg);border-color:var(--rose);color:var(--rose-d);}
+.qfb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:12.5px;display:none;line-height:1.6;}
+.qfb.on{display:block;}
+.qfb.ok{background:var(--sage-bg);color:var(--sage-d);border:1.5px solid var(--sage);}
+.qfb.bad{background:var(--rose-bg);color:var(--rose-d);border:1.5px solid var(--rose);}
+.quiz-foot{display:flex;align-items:center;gap:8px;padding-top:8px;flex-shrink:0;flex-wrap:wrap;}
+.qcounter{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text3);}
+
+/* SCORE OVERLAY */
+.score-overlay{position:fixed;inset:0;background:rgba(107,63,107,.5);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(10px);}
+.score-overlay.on{display:flex;animation:fadeIn .3s ease;}
+.score-box{background:#fff;border:2px solid var(--border);border-radius:20px;padding:34px 48px;text-align:center;box-shadow:0 24px 64px rgba(107,63,107,.25);animation:popIn .4s cubic-bezier(.34,1.56,.64,1);min-width:280px;}
+.score-big{font-family:'Lora',serif;font-size:72px;font-weight:700;color:var(--hdr1);line-height:1;}
+.score-pct{font-size:18px;color:var(--text3);margin-top:2px;}
+.score-sub{font-size:13px;color:var(--text2);margin:10px 0 4px;line-height:1.5;}
+.score-grade{font-size:17px;font-weight:800;margin-top:10px;color:var(--sage-d);}
+.score-badge{font-size:36px;margin:12px 0;}
+.score-actions{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
+
+/* ══ PAGE 1: OPENING ══ */
+.time-machine{
+  background:linear-gradient(135deg,#3d1f3d 0%,#6b3f6b 40%,#8a5a8a 70%,#b87ab8 100%);
+  border-radius:var(--radius);padding:18px;flex-shrink:0;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:140px;
+}
+.tm-stars{position:absolute;inset:0;pointer-events:none;}
+.tm-star{position:absolute;border-radius:50%;background:#fff;animation:twinkle var(--d,2s) var(--del,0s) ease-in-out infinite alternate;}
+@keyframes twinkle{0%{opacity:0.15;transform:scale(0.8);}100%{opacity:0.9;transform:scale(1.2);}}
+.tm-title{font-family:'Lora',serif;font-size:clamp(16px,2.5vw,24px);font-weight:700;color:#fff;margin-bottom:6px;position:relative;z-index:1;}
+.tm-sub{font-size:clamp(11px,1.3vw,14px);color:rgba(255,255,255,0.8);position:relative;z-index:1;line-height:1.6;}
+
+.poll-card{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:0 2px 8px rgba(107,63,107,0.08);}
+.poll-title{font-family:'Lora',serif;font-size:clamp(14px,1.6vw,17px);font-weight:700;color:var(--hdr1);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.poll-opts{display:flex;flex-direction:column;gap:7px;}
+.poll-opt{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;
+  border:1.5px solid var(--border);cursor:pointer;transition:all .2s;
+  background:var(--surf2);touch-action:manipulation;
+  font-size:clamp(12px,1.4vw,14px);color:var(--text2);font-weight:600;
+  position:relative;overflow:hidden;
+}
+.poll-opt:hover{border-color:var(--lavender);background:var(--lavender-bg);}
+.poll-opt.selected{border-color:var(--hdr1);background:var(--lavender-bg);color:var(--hdr1);}
+.poll-bar{position:absolute;left:0;top:0;height:100%;background:var(--lavender-bg);border-radius:10px;transition:width .6s ease;z-index:0;opacity:0.6;}
+.poll-opt-content{position:relative;z-index:1;display:flex;align-items:center;gap:10px;width:100%;}
+.poll-pct{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lavender-d);font-weight:700;}
+
+/* ══ PAGE 2: PENGERTIAN ══ */
+.timeline-demo{
+  background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);
+  padding:14px;box-shadow:0 2px 8px rgba(107,63,107,0.06);overflow:hidden;
+}
+.tl-line{position:relative;padding:0 0 0 24px;margin-top:10px;}
+.tl-line::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--rose),var(--amber),var(--sage),var(--sky));border-radius:3px;}
+.tl-item{position:relative;margin-bottom:14px;padding-left:16px;}
+.tl-item::before{content:'';position:absolute;left:-12px;top:6px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--surf);box-shadow:0 0 0 2px currentColor;}
+.tl-item.t1{color:var(--rose-d);}
+.tl-item.t2{color:var(--amber-d);}
+.tl-item.t3{color:var(--sage-d);}
+.tl-item.t4{color:var(--sky-d);}
+.tl-era{font-family:'Lora',serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+.tl-desc{font-size:12px;color:var(--text2);line-height:1.55;margin-top:2px;}
+
+/* Drag & Drop definisi */
+.def-builder{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:0 2px 8px rgba(107,63,107,0.06);}
+.def-title{font-family:'Lora',serif;font-size:clamp(13px,1.5vw,15px);font-weight:700;color:var(--hdr1);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.def-zone{min-height:48px;border:2px dashed var(--border2);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;transition:border-color .2s,background .2s;align-items:center;}
+.def-zone.highlight{border-color:var(--sage);background:var(--sage-bg);}
+.def-zone-label{font-size:10px;color:var(--text3);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.word-chip{
+  padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;
+  cursor:grab;user-select:none;touch-action:none;
+  border:1.5px solid;transition:all .18s;display:inline-block;
+  white-space:nowrap;-webkit-user-select:none;
+}
+.word-chip:active{cursor:grabbing;transform:scale(0.95);}
+.word-chip.rose{background:var(--rose-bg);border-color:var(--rose);color:var(--rose-d);}
+.word-chip.amber{background:var(--amber-bg);border-color:var(--amber);color:var(--amber-d);}
+.word-chip.sage{background:var(--sage-bg);border-color:var(--sage);color:var(--sage-d);}
+.word-chip.sky{background:var(--sky-bg);border-color:var(--sky);color:var(--sky-d);}
+.word-chip.lav{background:var(--lavender-bg);border-color:var(--lavender);color:var(--lavender-d);}
+.word-chip.peach{background:var(--peach-bg);border-color:var(--peach);color:var(--peach-d);}
+
+/* ══ PAGE 3: UNSUR SEJARAH ══ */
+.hotspot-area{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#fef3c7 0%,#fde68a 30%,#fed7aa 70%,#fecaca 100%);}
+.hotspot-scene{width:100%;display:block;position:relative;min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.hs-btn{
+  position:absolute;width:50px;height:50px;border-radius:50%;
+  border:3px solid #fff;background:rgba(255,255,255,0.9);
+  font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);transition:all .22s;touch-action:manipulation;
+  animation:pulse 2s ease-in-out infinite;
+}
+.hs-btn:hover{transform:scale(1.15);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.hs-popup{
+  position:absolute;background:#fff;border-radius:10px;padding:10px 14px;
+  box-shadow:0 8px 28px rgba(0,0,0,0.2);border:1.5px solid var(--border);
+  font-size:12px;line-height:1.55;color:var(--text);max-width:200px;z-index:10;
+  display:none;animation:slideDown .25s ease;pointer-events:none;
+}
+.hs-popup.show{display:block;}
+.hs-popup-title{font-weight:800;color:var(--hdr1);font-size:13px;margin-bottom:4px;}
+
+.mini-game{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;}
+.mg-title{font-family:'Lora',serif;font-size:clamp(13px,1.5vw,15px);font-weight:700;color:var(--hdr1);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.mg-q{font-size:clamp(12px,1.4vw,14px);color:var(--text);font-weight:600;margin-bottom:10px;line-height:1.55;}
+.mg-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.mg-ans{padding:8px 20px;border-radius:20px;border:2px solid;font-weight:700;font-size:13px;cursor:pointer;transition:all .18s;touch-action:manipulation;}
+.mg-ans.ya{border-color:var(--sage);color:var(--sage-d);background:var(--sage-bg);}
+.mg-ans.ya:hover,.mg-ans.ya.sel{background:var(--sage);color:#fff;}
+.mg-ans.tidak{border-color:var(--rose);color:var(--rose-d);background:var(--rose-bg);}
+.mg-ans.tidak:hover,.mg-ans.tidak.sel{background:var(--rose);color:#fff;}
+.mg-result{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:12.5px;display:none;font-weight:600;}
+.mg-result.on{display:block;}
+.mg-result.ok{background:var(--sage-bg);color:var(--sage-d);border:1.5px solid var(--sage);}
+.mg-result.bad{background:var(--rose-bg);color:var(--rose-d);border:1.5px solid var(--rose);}
+
+/* ══ PAGE 4: KONSEP WAKTU ══ */
+.tl-interactive{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:0 2px 8px rgba(107,63,107,0.06);}
+.tl-slider-wrap{display:flex;align-items:center;gap:10px;margin:10px 0;}
+.tl-slider{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(to right,var(--rose),var(--amber),var(--sage),var(--sky),var(--lavender));outline:none;cursor:pointer;}
+.tl-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--hdr1);box-shadow:0 2px 8px rgba(107,63,107,0.3);cursor:pointer;transition:transform .18s;}
+.tl-slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
+.tl-era-display{text-align:center;padding:12px;background:var(--lavender-bg);border-radius:10px;border:1.5px solid var(--lavender);margin:10px 0;}
+.tl-era-name{font-family:'Lora',serif;font-size:clamp(15px,2vw,20px);font-weight:700;color:var(--hdr1);}
+.tl-era-period{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--lavender-d);margin-top:3px;}
+.tl-era-desc{font-size:12px;color:var(--text2);margin-top:6px;line-height:1.55;}
+
+.konsep-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:500px){.konsep-grid{grid-template-columns:1fr;}}
+.konsep-card{border-radius:10px;padding:12px;cursor:pointer;transition:all .2s;border:1.5px solid;touch-action:manipulation;}
+.konsep-card.rose{background:var(--rose-bg);border-color:var(--rose);}
+.konsep-card.amber{background:var(--amber-bg);border-color:var(--amber);}
+.konsep-card.sage{background:var(--sage-bg);border-color:var(--sage);}
+.konsep-card.sky{background:var(--sky-bg);border-color:var(--sky);}
+.konsep-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(107,63,107,0.12);}
+.konsep-icon{font-size:24px;margin-bottom:6px;}
+.konsep-name{font-weight:800;font-size:clamp(12px,1.4vw,14px);margin-bottom:4px;}
+.konsep-card.rose .konsep-name{color:var(--rose-d);}
+.konsep-card.amber .konsep-name{color:var(--amber-d);}
+.konsep-card.sage .konsep-name{color:var(--sage-d);}
+.konsep-card.sky .konsep-name{color:var(--sky-d);}
+.konsep-desc{font-size:11.5px;color:var(--text2);line-height:1.55;}
+
+/* ══ PAGE 5: CIRI-CIRI ══ */
+.matching-game{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;}
+.match-area{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+@media(max-width:500px){.match-area{grid-template-columns:1fr;}}
+.match-col-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px;text-align:center;}
+.match-items{display:flex;flex-direction:column;gap:6px;}
+.match-item{padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);background:var(--surf2);font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;transition:all .18s;touch-action:manipulation;color:var(--text2);}
+.match-item:hover{border-color:var(--lavender);background:var(--lavender-bg);}
+.match-item.selected{border-color:var(--hdr1);background:var(--lavender-bg);color:var(--hdr1);}
+.match-item.matched{border-color:var(--sage);background:var(--sage-bg);color:var(--sage-d);cursor:default;animation:bounce .3s ease;}
+.match-item.wrong-flash{animation:wrongFlash .4s ease;}
+@keyframes wrongFlash{0%,100%{background:var(--surf2);}50%{background:var(--rose-bg);border-color:var(--rose);}}
+
+.tf-game{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;}
+.tf-q{font-size:clamp(12px,1.4vw,14px);color:var(--text);font-weight:600;line-height:1.55;margin-bottom:10px;}
+.tf-btns{display:flex;gap:8px;}
+.tf-btn{flex:1;padding:9px;border-radius:9px;border:2px solid;font-weight:700;font-size:13px;cursor:pointer;transition:all .18s;touch-action:manipulation;text-align:center;}
+.tf-btn.benar{border-color:var(--sage);color:var(--sage-d);background:var(--sage-bg);}
+.tf-btn.benar:hover,.tf-btn.benar.sel{background:var(--sage);color:#fff;}
+.tf-btn.salah{border-color:var(--rose);color:var(--rose-d);background:var(--rose-bg);}
+.tf-btn.salah:hover,.tf-btn.salah.sel{background:var(--rose);color:#fff;}
+
+/* ══ PAGE 6: PERUBAHAN ══ */
+.compare-slider-wrap{position:relative;border-radius:var(--radius);overflow:hidden;flex-shrink:0;cursor:ew-resize;touch-action:none;}
+.compare-img-before,.compare-img-after{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;font-size:12px;}
+.compare-img-before{background:linear-gradient(135deg,#f5f0e8,#ede0c8);color:var(--text2);}
+.compare-img-after{background:linear-gradient(135deg,#e8f5f0,#c8ede0);color:var(--text2);}
+.compare-divider{position:absolute;top:0;bottom:0;width:3px;background:#fff;z-index:5;box-shadow:0 0 0 2px var(--hdr1);}
+.compare-handle{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--hdr1);border:3px solid #fff;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 4px 14px rgba(107,63,107,0.4);cursor:ew-resize;color:#fff;font-size:14px;}
+.compare-overlay-before{position:absolute;top:0;left:0;height:100%;background:linear-gradient(135deg,#f5f0e8,#ede0c8);z-index:3;}
+.compare-label{position:absolute;top:8px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.08em;z-index:7;}
+.compare-label.l{left:10px;background:var(--amber-bg);color:var(--amber-d);border:1px solid var(--amber);}
+.compare-label.r{right:10px;background:var(--sage-bg);color:var(--sage-d);border:1px solid var(--sage);}
+
+/* ══ PAGE 7: SUMBER SEJARAH ══ */
+.detective-game{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;}
+.sumber-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0;}
+.sumber-card{
+  border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;
+  border:2px dashed var(--border);background:var(--surf2);transition:all .2s;
+  touch-action:manipulation;position:relative;
+}
+.sumber-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(107,63,107,0.1);}
+.sumber-card.sorted-primer{border-style:solid;border-color:var(--rose);background:var(--rose-bg);}
+.sumber-card.sorted-sekunder{border-style:solid;border-color:var(--sky);background:var(--sky-bg);}
+.sumber-icon{font-size:28px;margin-bottom:6px;display:block;}
+.sumber-label{font-size:11.5px;font-weight:700;color:var(--text2);}
+.drop-zones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.drop-zone{min-height:80px;border-radius:10px;padding:8px;border:2px dashed;display:flex;flex-direction:column;gap:6px;transition:all .2s;}
+.drop-zone.primer{border-color:var(--rose);background:var(--rose-bg);}
+.drop-zone.sekunder{border-color:var(--sky);background:var(--sky-bg);}
+.drop-zone-title{font-size:11px;font-weight:700;text-align:center;padding:4px;border-radius:6px;margin-bottom:4px;}
+.drop-zone.primer .drop-zone-title{color:var(--rose-d);}
+.drop-zone.sekunder .drop-zone-title{color:var(--sky-d);}
+.drop-zone.active{transform:scale(1.02);}
+
+/* ══ PAGE 8: METODE ══ */
+.flowchart{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;}
+.flow-step{
+  width:100%;max-width:360px;border-radius:10px;padding:10px 16px;
+  border:2px solid;display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .2s;touch-action:manipulation;
+}
+.flow-arrow{font-size:20px;color:var(--text3);}
+.flow-step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0;}
+.flow-step-content{flex:1;}
+.flow-step-name{font-weight:800;font-size:clamp(12px,1.4vw,14px);}
+.flow-step-desc{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.4;display:none;}
+.flow-step.expanded .flow-step-desc{display:block;}
+.flow-step.s1{border-color:var(--rose);background:var(--rose-bg);}
+.flow-step.s1 .flow-step-num{background:var(--rose);color:#fff;}
+.flow-step.s1 .flow-step-name{color:var(--rose-d);}
+.flow-step.s2{border-color:var(--amber);background:var(--amber-bg);}
+.flow-step.s2 .flow-step-num{background:var(--amber);color:#fff;}
+.flow-step.s2 .flow-step-name{color:var(--amber-d);}
+.flow-step.s3{border-color:var(--sage);background:var(--sage-bg);}
+.flow-step.s3 .flow-step-num{background:var(--sage);color:#fff;}
+.flow-step.s3 .flow-step-name{color:var(--sage-d);}
+.flow-step.s4{border-color:var(--sky);background:var(--sky-bg);}
+.flow-step.s4 .flow-step-num{background:var(--sky);color:#fff;}
+.flow-step.s4 .flow-step-name{color:var(--sky-d);}
+.flow-step:hover{transform:translateX(4px);}
+
+/* Sejarawan simulator */
+.sejarawan-sim{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;}
+.sim-step{display:none;}
+.sim-step.active{display:block;animation:fu .25s ease;}
+.sim-q{font-size:clamp(12px,1.4vw,14px);color:var(--text);font-weight:600;line-height:1.6;margin-bottom:10px;}
+.sim-choices{display:flex;flex-direction:column;gap:7px;}
+.sim-choice{padding:10px 14px;border-radius:9px;border:1.5px solid var(--border);background:var(--surf2);cursor:pointer;font-size:12.5px;color:var(--text2);font-weight:600;transition:all .18s;touch-action:manipulation;}
+.sim-choice:hover{border-color:var(--amber);background:var(--amber-bg);color:var(--amber-d);}
+.sim-feedback{padding:10px 14px;border-radius:9px;margin-top:8px;font-size:12.5px;display:none;line-height:1.6;}
+.sim-feedback.on{display:block;}
+.sim-feedback.ok{background:var(--sage-bg);color:var(--sage-d);border:1.5px solid var(--sage);}
+.sim-feedback.bad{background:var(--rose-bg);color:var(--rose-d);border:1.5px solid var(--rose);}
+
+/* ══ PAGE 9: FUNGSI SEJARAH ══ */
+.fungsi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:500px){.fungsi-grid{grid-template-columns:1fr;}}
+.fungsi-card{border-radius:10px;padding:14px;border:1.5px solid;transition:all .22s;cursor:pointer;touch-action:manipulation;}
+.fungsi-card.rose{background:var(--rose-bg);border-color:var(--rose);}
+.fungsi-card.amber{background:var(--amber-bg);border-color:var(--amber);}
+.fungsi-card.sage{background:var(--sage-bg);border-color:var(--sage);}
+.fungsi-card.sky{background:var(--sky-bg);border-color:var(--sky);}
+.fungsi-card.lav{background:var(--lavender-bg);border-color:var(--lavender);}
+.fungsi-card.peach{background:var(--peach-bg);border-color:var(--peach);}
+.fungsi-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(107,63,107,0.12);}
+.fungsi-icon{font-size:28px;margin-bottom:8px;}
+.fungsi-title{font-weight:800;font-size:clamp(12px,1.4vw,14px);margin-bottom:4px;}
+.fungsi-card.rose .fungsi-title{color:var(--rose-d);}
+.fungsi-card.amber .fungsi-title{color:var(--amber-d);}
+.fungsi-card.sage .fungsi-title{color:var(--sage-d);}
+.fungsi-card.sky .fungsi-title{color:var(--sky-d);}
+.fungsi-card.lav .fungsi-title{color:var(--lavender-d);}
+.fungsi-card.peach .fungsi-title{color:var(--peach-d);}
+.fungsi-desc{font-size:11.5px;color:var(--text2);line-height:1.55;}
+
+.refleksi-box{background:var(--surf);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px;}
+.refleksi-textarea{width:100%;min-height:80px;border:1.5px solid var(--border);border-radius:8px;padding:10px;font-family:'Nunito',sans-serif;font-size:13px;color:var(--text);background:var(--surf2);resize:none;outline:none;line-height:1.6;transition:border-color .2s;}
+.refleksi-textarea:focus{border-color:var(--lavender);}
+
+/* ══ PAGE 10: FINAL QUIZ ══ */
+.quiz-header-decor{
+  background:linear-gradient(135deg,var(--hdr1),var(--hdr2));
+  border-radius:var(--radius);padding:12px 18px;margin-bottom:8px;
+  display:flex;align-items:center;gap:16px;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(107,63,107,0.25);
+}
+.qhd-title{font-family:'Lora',serif;font-size:clamp(14px,2vw,18px);font-weight:700;color:#fff;}
+.qhd-sub{font-size:11px;color:rgba(255,255,255,0.75);margin-top:2px;}
+.qhd-icon{font-size:36px;}
+
+/* ══ GENERAL MODAL/OVERLAY ══ */
+.modal-ov{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;padding:16px;}
+.modal-box{background:#fff;border-radius:18px;padding:28px 36px;text-align:center;max-width:400px;width:100%;box-shadow:0 20px 56px rgba(107,63,107,0.3);animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+.modal-emoji{font-size:52px;margin-bottom:12px;}
+.modal-title{font-family:'Lora',serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--hdr1);margin-bottom:8px;}
+.modal-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:20px;}
+
+/* DRAG GHOST */
+.drag-ghost{
+  position:fixed;pointer-events:none;z-index:9999;
+  opacity:0.85;transform:scale(1.08);
+  box-shadow:0 8px 28px rgba(107,63,107,0.3);
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOADING SCREEN ══ -->
+<div id="loadScreen">
+  <div class="load-logo-wrap">📜</div>
+  <div class="load-title">Konsep Dasar Ilmu Sejarah</div>
+  <div class="load-sub">Media Pembelajaran Interaktif · Sejarah Kelas X</div>
+  <div class="load-bar-wrap"><div class="load-bar-slide" id="loadBar"></div></div>
+  <div class="load-percent" id="loadPercent">0%</div>
+  <div class="load-status" id="loadStatus">Memuat mesin waktu…</div>
+  <button id="btnMulai" onclick="startApp()">⏰ Mulai Belajar</button>
+</div>
+
+<script>
+(function(){
+  const bar=document.getElementById('loadBar');
+  const pct=document.getElementById('loadPercent');
+  const status=document.getElementById('loadStatus');
+  const msgs=['Memuat mesin waktu…','Menyiapkan kronik sejarah…','Mengumpulkan sumber primer…','Memverifikasi data historis…','Siap menjelajah masa lalu!'];
+  let cur=0; const total=2800; const step=20; const inc=100/(total/step); let mi=0;
+  const iv=setInterval(()=>{
+    cur=Math.min(100,cur+inc);
+    const v=Math.floor(cur);
+    bar.style.width=v+'%'; pct.textContent=v+'%';
+    if(v>=Math.floor((mi+1)*20)) status.textContent=msgs[Math.min(mi,msgs.length-1)];
+    if(v%20===0 && mi<msgs.length-1) mi++;
+    if(cur>=100){
+      clearInterval(iv); pct.textContent='100%';
+      status.textContent='✅ '+msgs[msgs.length-1];
+      const btn=document.getElementById('btnMulai');
+      btn.style.display='block';
+    }
+  },step);
+})();
+function startApp(){
+  const ls=document.getElementById('loadScreen');
+  ls.classList.add('hide');
+  setTimeout(()=>ls.style.display='none',700);
+}
+</script>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">📜</div>
+    <div>
+      <div class="logo-text">Sejarah Kelas X</div>
+      <div class="logo-sub">Konsep Dasar Ilmu Sejarah</div>
+    </div>
+  </div>
+  <button id="menuToggle" onclick="toggleNav()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <line id="mL1" x1="3" y1="6" x2="21" y2="6"/>
+      <line id="mL2" x1="3" y1="12" x2="21" y2="12"/>
+      <line id="mL3" x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <nav id="mainNav">
+    <button class="nb active" onclick="show('opening',this);closeNav()"><span class="nb-icon">🏠</span>Pembukaan</button>
+    <button class="nb" onclick="show('pengertian',this);closeNav()"><span class="nb-icon">📖</span>Pengertian</button>
+    <button class="nb" onclick="show('unsur',this);closeNav()"><span class="nb-icon">🔍</span>Unsur Sejarah</button>
+    <button class="nb" onclick="show('waktu',this);closeNav()"><span class="nb-icon">⏳</span>Konsep Waktu</button>
+    <button class="nb" onclick="show('ciriciri',this);closeNav()"><span class="nb-icon">⚖️</span>Ciri-Ciri</button>
+    <button class="nb" onclick="show('perubahan',this);closeNav()"><span class="nb-icon">🔄</span>Perubahan</button>
+    <button class="nb" onclick="show('sumber',this);closeNav()"><span class="nb-icon">🔍</span>Sumber</button>
+    <button class="nb" onclick="show('metode',this);closeNav()"><span class="nb-icon">🧪</span>Metode</button>
+    <button class="nb" onclick="show('fungsi',this);closeNav()"><span class="nb-icon">💡</span>Fungsi</button>
+    <button class="nb" onclick="show('kuis',this);closeNav()"><span class="nb-icon">🎮</span>Kuis</button>
+  </nav>
+</header>
+
+<div id="app">
+
+<!-- ══════════════ PAGE 1: OPENING ══════════════ -->
+<div id="page-opening" class="page active">
+<div class="scroll">
+  <div class="time-machine" id="timeMachine">
+    <div class="tm-stars" id="tmStars"></div>
+    <div style="font-size:clamp(36px,5vw,60px);position:relative;z-index:1;animation:bounce 1.5s ease-in-out infinite;">⏰</div>
+    <div class="tm-title">Selamat Datang, Sejarawan Muda!</div>
+    <div class="tm-sub">Pernahkah kamu membayangkan bagaimana kehidupan di masa lalu?<br>Mari menjelajah waktu bersama Mesin Waktu Sejarah!</div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:8px;">
+    <div class="card">
+      <div class="ch"><div class="ci lav">🎯</div><div class="ct">Tujuan Pembelajaran</div></div>
+      <ul class="olist">
+        <li>Memahami pengertian ilmu sejarah secara ilmiah</li>
+        <li>Menjelaskan unsur-unsur pembentuk sejarah</li>
+        <li>Menganalisis konsep waktu, perubahan, dan keberlanjutan</li>
+        <li>Mengidentifikasi sumber dan metode sejarah</li>
+        <li>Menghargai fungsi sejarah dalam kehidupan</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci rose">🏅</div><div class="ct">Capaian Belajar</div></div>
+      <div class="chips">
+        <span class="chip chip-rose">KD 3.1</span>
+        <span class="chip chip-amber">Kelas X</span>
+        <span class="chip chip-sage">SMA/MA</span>
+      </div>
+      <ul class="olist" style="margin-top:6px;">
+        <li>Memahami konsep berpikir kronologis</li>
+        <li>Membedakan sumber primer & sekunder</li>
+        <li>Menerapkan metode sejarah sederhana</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- POLLING -->
+  <div class="poll-card">
+    <div class="poll-title">🗳️ Polling Cepat: Kamu ingin pergi ke masa apa?</div>
+    <div class="poll-opts" id="pollOpts">
+      <div class="poll-opt" onclick="vote(0)" data-idx="0">
+        <div class="poll-bar" id="bar0"></div>
+        <div class="poll-opt-content">
+          <span>👑</span><span>Zaman Kerajaan</span>
+          <span class="poll-pct" id="pct0"></span>
+        </div>
+      </div>
+      <div class="poll-opt" onclick="vote(1)" data-idx="1">
+        <div class="poll-bar" id="bar1"></div>
+        <div class="poll-opt-content">
+          <span>⛓️</span><span>Zaman Penjajahan</span>
+          <span class="poll-pct" id="pct1"></span>
+        </div>
+      </div>
+      <div class="poll-opt" onclick="vote(2)" data-idx="2">
+        <div class="poll-bar" id="bar2"></div>
+        <div class="poll-opt-content">
+          <span>🚩</span><span>Zaman Kemerdekaan</span>
+          <span class="poll-pct" id="pct2"></span>
+        </div>
+      </div>
+    </div>
+    <div id="pollResult" style="display:none;margin-top:10px;" class="infobox lav">
+      ✨ <strong>Kamu memilih: <span id="pollChoice"></span></strong> — Mantap! Mari kita pelajari semua era sejarah Indonesia bersama-sama!
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 2: PENGERTIAN ══════════════ -->
+<div id="page-pengertian" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 2 · Pengertian</div>
+      <div class="h-title">Apa Itu Ilmu Sejarah?</div>
+      <div class="h-desc">Ilmu yang mengkaji peristiwa masa lalu manusia secara kronologis dan ilmiah</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,48px);">📖</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><div class="ci sky">📚</div><div class="ct">Definisi Sejarah</div></div>
+      <p>Menurut <strong>Ibnu Khaldun</strong>, sejarah adalah catatan tentang masyarakat manusia atau peradaban dunia, perubahan yang terjadi pada watak masyarakat itu.</p>
+      <p>Menurut <strong>E.H. Carr</strong>, sejarah adalah dialog antara masa kini dan masa lampau yang tidak pernah berakhir.</p>
+      <div class="infobox amber">💡 <strong>Kata kunci:</strong> masa lalu · manusia · kronologis · ilmiah · berulang</div>
+    </div>
+    <div class="timeline-demo">
+      <div class="ch"><div class="ci rose">⏰</div><div class="ct">Perjalanan Waktu</div></div>
+      <div class="tl-line">
+        <div class="tl-item t1"><div class="tl-era">Masa Prasejarah</div><div class="tl-desc">Sebelum ada tulisan, diketahui dari artefak & fosil</div></div>
+        <div class="tl-item t2"><div class="tl-era">Masa Kuno</div><div class="tl-desc">Munculnya kerajaan-kerajaan besar di Nusantara</div></div>
+        <div class="tl-item t3"><div class="tl-era">Masa Kolonial</div><div class="tl-desc">Penjajahan Belanda & Jepang di Indonesia</div></div>
+        <div class="tl-item t4"><div class="tl-era">Masa Modern</div><div class="tl-desc">Kemerdekaan hingga era reformasi Indonesia</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAG & DROP definisi -->
+  <div class="def-builder">
+    <div class="def-title">✋ Susun Definisi Sejarah!</div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:8px;">Seret kata-kata di bawah ke kotak definisi untuk membentuk pengertian ilmu sejarah yang tepat.</p>
+    <div class="def-zone-label">Definisi Sejarahmu:</div>
+    <div class="def-zone" id="defZone">
+      <span style="color:var(--text3);font-size:12px;font-style:italic;">← Seret kata ke sini</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;" id="wordBank"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="resetDef()">🔄 Ulangi</button>
+      <button class="btn btn-sage" onclick="checkDef()">✅ Periksa</button>
+    </div>
+    <div id="defFeedback" class="infobox" style="display:none;margin-top:8px;"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 3: UNSUR SEJARAH ══════════════ -->
+<div id="page-unsur" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 3 · Unsur Sejarah</div>
+      <div class="h-title">Tiga Unsur Pembentuk Sejarah</div>
+      <div class="h-desc">Klik setiap titik panas untuk menemukan unsur-unsur sejarah!</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">🔍</div>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div style="padding:10px 14px 0;"><div class="ch"><div class="ci amber">🎯</div><div class="ct">Temukan Unsur Sejarah!</div></div></div>
+    <div class="hotspot-area" style="height:clamp(200px,28vw,280px);" id="hotspotArea">
+      <!-- Ilustrasi Proklamasi scene -->
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;padding:16px;">
+        <div style="font-size:clamp(60px,10vw,120px);position:relative;z-index:1;">🏛️</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(253,243,199,0.6),rgba(254,215,170,0.4));"></div>
+        <!-- Hotspot: Manusia (orang) -->
+        <button class="hs-btn" style="left:20%;top:30%;" onclick="showHotspot('manusia')" id="hs-manusia">👤</button>
+        <!-- Hotspot: Ruang (peta) -->
+        <button class="hs-btn" style="right:20%;top:25%;" onclick="showHotspot('ruang')" id="hs-ruang">🗺️</button>
+        <!-- Hotspot: Waktu (jam) -->
+        <button class="hs-btn" style="left:50%;bottom:20%;transform:translateX(-50%);" onclick="showHotspot('waktu')" id="hs-waktu">⏱️</button>
+        <!-- Popups -->
+        <div class="hs-popup" id="pop-manusia" style="left:28%;top:10%;">
+          <div class="hs-popup-title">👤 Unsur Manusia</div>
+          Manusia adalah pelaku & objek utama sejarah. Setiap peristiwa terjadi karena tindakan manusia.
+        </div>
+        <div class="hs-popup" id="pop-ruang" style="right:28%;top:10%;">
+          <div class="hs-popup-title">🗺️ Unsur Ruang</div>
+          Ruang (tempat) adalah lokasi peristiwa terjadi. Tanpa lokasi, sejarah tidak dapat diidentifikasi.
+        </div>
+        <div class="hs-popup" id="pop-waktu" style="left:50%;bottom:60%;transform:translateX(-50%);">
+          <div class="hs-popup-title">⏱️ Unsur Waktu</div>
+          Waktu menunjukkan kapan peristiwa terjadi. Kronologi membantu kita memahami urutan kejadian.
+        </div>
+      </div>
+    </div>
+    <div style="padding:8px 14px 12px;">
+      <div class="chips">
+        <span class="chip chip-rose" id="chip-manusia" style="opacity:0.4;">👤 Manusia</span>
+        <span class="chip chip-amber" id="chip-ruang" style="opacity:0.4;">🗺️ Ruang</span>
+        <span class="chip chip-sage" id="chip-waktu" style="opacity:0.4;">⏱️ Waktu</span>
+        <span style="font-size:11px;color:var(--text3);align-self:center;">← Klik titik di atas untuk mengaktifkan!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI GAME -->
+  <div class="mini-game">
+    <div class="mg-title">🎮 Mini Game: Apakah ini Peristiwa Sejarah?</div>
+    <div class="mg-q" id="mgQ"></div>
+    <div class="mg-btns">
+      <button class="mg-ans ya" onclick="answerMg('ya')">✅ Ya</button>
+      <button class="mg-ans tidak" onclick="answerMg('tidak')">❌ Tidak</button>
+    </div>
+    <div class="mg-result" id="mgResult"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;align-items:center;">
+      <button class="btn btn-outline" onclick="nextMg()">Soal Berikutnya →</button>
+      <span style="font-size:11px;color:var(--text3);" id="mgScore">Skor: 0/0</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 4: KONSEP WAKTU ══════════════ -->
+<div id="page-waktu" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 4 · Konsep Waktu</div>
+      <div class="h-title">Waktu dalam Sejarah</div>
+      <div class="h-desc">Geser timeline dan jelajahi perubahan zaman dari masa ke masa</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">⏳</div>
+  </div>
+
+  <!-- Interactive Timeline -->
+  <div class="tl-interactive">
+    <div class="ch"><div class="ci amber">🕐</div><div class="ct">Jelajahi Zaman Indonesia</div></div>
+    <div class="tl-slider-wrap">
+      <span style="font-size:10px;color:var(--text3);">Kuno</span>
+      <input type="range" class="tl-slider" id="tlSlider" min="0" max="4" value="0" oninput="updateTimeline(this.value)">
+      <span style="font-size:10px;color:var(--text3);">Modern</span>
+    </div>
+    <div class="tl-era-display">
+      <div class="tl-era-name" id="eraName">Zaman Prasejarah</div>
+      <div class="tl-era-period" id="eraPeriod">... – 400 M</div>
+      <div class="tl-era-desc" id="eraDesc">Manusia hidup berpindah-pindah. Belum ada tulisan. Sejarah diketahui dari fosil, artefak, dan lukisan gua.</div>
+    </div>
+  </div>
+
+  <!-- Konsep 4 -->
+  <div class="card">
+    <div class="ch"><div class="ci sky">💡</div><div class="ct">Empat Konsep Waktu Sejarah</div></div>
+    <p style="font-size:11.5px;color:var(--text3);margin-bottom:8px;">Klik kartu untuk melihat penjelasan lengkap!</p>
+    <div class="konsep-grid" id="konsepGrid">
+      <div class="konsep-card rose" onclick="toggleKonsep(this)">
+        <div class="konsep-icon">📅</div>
+        <div class="konsep-name">Kronologi</div>
+        <div class="konsep-desc">Urutan peristiwa berdasarkan waktu terjadinya, dari yang paling awal hingga paling akhir.</div>
+      </div>
+      <div class="konsep-card amber" onclick="toggleKonsep(this)">
+        <div class="konsep-icon">📊</div>
+        <div class="konsep-name">Periodisasi</div>
+        <div class="konsep-desc">Pembagian zaman ke dalam periode-periode tertentu berdasarkan ciri khas yang sama.</div>
+      </div>
+      <div class="konsep-card sage" onclick="toggleKonsep(this)">
+        <div class="konsep-icon">↕️</div>
+        <div class="konsep-name">Diakronik</div>
+        <div class="konsep-desc">Cara berpikir sejarah yang menekankan proses perjalanan waktu (memanjang dalam waktu).</div>
+      </div>
+      <div class="konsep-card sky" onclick="toggleKonsep(this)">
+        <div class="konsep-icon">↔️</div>
+        <div class="konsep-name">Sinkronik</div>
+        <div class="konsep-desc">Cara berpikir sejarah yang mengkaji peristiwa pada satu waktu tertentu secara mendalam.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Quiz waktu -->
+  <div class="card">
+    <div class="ch"><div class="ci lav">❓</div><div class="ct">Kuis Cepat: Kronologi atau Periodisasi?</div></div>
+    <div id="kwQ" style="font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.55;"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-rose" onclick="answerKW('kronologi')">📅 Kronologi</button>
+      <button class="btn btn-amber" onclick="answerKW('periodisasi')">📊 Periodisasi</button>
+      <button class="btn btn-sage" onclick="answerKW('diakronik')">↕️ Diakronik</button>
+      <button class="btn btn-sky" onclick="answerKW('sinkronik')">↔️ Sinkronik</button>
+    </div>
+    <div id="kwFeedback" class="infobox" style="display:none;margin-top:8px;"></div>
+    <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+      <button class="btn btn-outline" onclick="nextKW()">Soal Berikutnya →</button>
+      <span style="font-size:11px;color:var(--text3);" id="kwScore">0/0 benar</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 5: CIRI-CIRI ══════════════ -->
+<div id="page-ciriciri" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 5 · Ciri-Ciri</div>
+      <div class="h-title">Ciri-Ciri Ilmu Sejarah</div>
+      <div class="h-desc">Cocokkan istilah dengan penjelasannya dalam permainan matching!</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">⚖️</div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><div class="ci rose">📋</div><div class="ct">Ciri-Ciri Ilmu Sejarah</div></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:9px;background:var(--rose-bg);border:1.5px solid var(--rose);">
+          <span style="font-size:20px;flex-shrink:0;">🔬</span>
+          <div><div style="font-weight:800;font-size:13px;color:var(--rose-d);">Empiris</div><div style="font-size:12px;color:var(--text2);line-height:1.5;">Berdasarkan fakta dan bukti nyata yang dapat diverifikasi</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:9px;background:var(--amber-bg);border:1.5px solid var(--amber);">
+          <span style="font-size:20px;flex-shrink:0;">⚖️</span>
+          <div><div style="font-weight:800;font-size:13px;color:var(--amber-d);">Objektif</div><div style="font-size:12px;color:var(--text2);line-height:1.5;">Berdasarkan data nyata, bukan opini atau perasaan pribadi</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:9px;background:var(--sage-bg);border:1.5px solid var(--sage);">
+          <span style="font-size:20px;flex-shrink:0;">🌟</span>
+          <div><div style="font-weight:800;font-size:13px;color:var(--sage-d);">Unik</div><div style="font-size:12px;color:var(--text2);line-height:1.5;">Setiap peristiwa sejarah tidak pernah terjadi dua kali persis sama</div></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:9px;background:var(--sky-bg);border:1.5px solid var(--sky);">
+          <span style="font-size:20px;flex-shrink:0;">🔗</span>
+          <div><div style="font-weight:800;font-size:13px;color:var(--sky-d);">Kausalitas</div><div style="font-size:12px;color:var(--text2);line-height:1.5;">Setiap peristiwa memiliki sebab dan akibat yang saling berkaitan</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <!-- MATCHING GAME -->
+      <div class="matching-game">
+        <div class="ch"><div class="ci lav">🎮</div><div class="ct">Matching Game</div></div>
+        <p style="font-size:11.5px;color:var(--text3);margin-bottom:4px;">Cocokkan istilah (kiri) dengan penjelasan (kanan)!</p>
+        <div class="match-area">
+          <div>
+            <div class="match-col-title">Istilah</div>
+            <div class="match-items" id="matchTerms"></div>
+          </div>
+          <div>
+            <div class="match-col-title">Penjelasan</div>
+            <div class="match-items" id="matchDefs"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="resetMatch()">🔄 Ulangi</button>
+          <span style="font-size:11px;color:var(--text3);align-self:center;" id="matchScore">0/4 cocok</span>
+        </div>
+      </div>
+
+      <!-- BENAR / SALAH GAME -->
+      <div class="tf-game">
+        <div class="ch"><div class="ci peach">❓</div><div class="ct">Benar atau Salah?</div></div>
+        <div class="tf-q" id="tfQ"></div>
+        <div class="tf-btns">
+          <button class="tf-btn benar" onclick="answerTF(true)">✅ Benar</button>
+          <button class="tf-btn salah" onclick="answerTF(false)">❌ Salah</button>
+        </div>
+        <div class="infobox" id="tfFeedback" style="display:none;margin-top:8px;"></div>
+        <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+          <button class="btn btn-outline" onclick="nextTF()">Lanjut →</button>
+          <span style="font-size:11px;color:var(--text3);" id="tfScore">0/0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 6: PERUBAHAN ══════════════ -->
+<div id="page-perubahan" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 6 · Perubahan & Keberlanjutan</div>
+      <div class="h-title">Apa yang Berubah, Apa yang Bertahan?</div>
+      <div class="h-desc">Geser pembatas untuk membandingkan sekolah dulu dan sekarang</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">🔄</div>
+  </div>
+
+  <!-- COMPARE SLIDER -->
+  <div class="card" style="padding:12px;">
+    <div class="ch"><div class="ci sage">📸</div><div class="ct">Sekolah Dulu vs Sekarang</div></div>
+    <p style="font-size:11.5px;color:var(--text3);margin-bottom:8px;">Geser ke kiri/kanan untuk membandingkan!</p>
+    <div id="compareWrap" class="compare-slider-wrap" style="height:clamp(160px,22vw,220px);">
+      <div class="compare-img-before" id="compareAfter">
+        <div style="text-align:center;">
+          <div style="font-size:clamp(40px,7vw,80px);margin-bottom:8px;">🏫</div>
+          <div style="font-weight:800;font-size:clamp(12px,1.5vw,16px);color:var(--text);">Sekolah Modern</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Teknologi · Internet · AC · Gedung megah</div>
+        </div>
+      </div>
+      <div class="compare-overlay-before" id="compareOverlay" style="width:50%;">
+        <div class="compare-img-after" style="width:100%;height:100%;position:relative;">
+          <div style="text-align:center;">
+            <div style="font-size:clamp(40px,7vw,80px);margin-bottom:8px;">🏚️</div>
+            <div style="font-weight:800;font-size:clamp(12px,1.5vw,16px);color:var(--text);">Sekolah Zaman Dulu</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:4px;">Papan tulis kapur · Bangku kayu · Manual</div>
+          </div>
+        </div>
+      </div>
+      <div class="compare-divider" id="compareDivider" style="left:50%;"></div>
+      <div class="compare-handle" id="compareHandle" style="left:50%;transform:translateX(-50%);">⟺</div>
+      <span class="compare-label l">DULU</span>
+      <span class="compare-label r">SEKARANG</span>
+    </div>
+  </div>
+
+  <!-- Diskusi interaktif -->
+  <div class="two-col">
+    <div class="card">
+      <div class="ch"><div class="ci rose">🔄</div><div class="ct">Yang Berubah</div></div>
+      <div id="perubahanItems" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci sage">♾️</div><div class="ct">Yang Tetap (Keberlanjutan)</div></div>
+      <div id="keberlanjutanItems" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ci lav">💬</div><div class="ct">Diskusi Interaktif</div></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:8px;">Menurut kamu, aspek apa dari sekolah yang paling penting untuk dipertahankan? Mengapa?</p>
+    <textarea class="refleksi-textarea" id="diskusiInput" placeholder="Tulis pendapatmu di sini…" style="min-height:70px;"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+      <button class="btn btn-sage" onclick="kirimDiskusi()">📨 Kirim Pendapat</button>
+    </div>
+    <div id="diskusiFeedback" style="display:none;margin-top:8px;" class="infobox sage"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 7: SUMBER SEJARAH ══════════════ -->
+<div id="page-sumber" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 7 · Sumber Sejarah</div>
+      <div class="h-title">Detektif Sejarah 🔍</div>
+      <div class="h-desc">Klik kartu sumber untuk mengelompokkan ke Primer atau Sekunder!</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">🔎</div>
+  </div>
+
+  <div class="detective-game">
+    <div class="ch"><div class="ci amber">🕵️</div><div class="ct">Klasifikasi Sumber Sejarah</div></div>
+    <p style="font-size:12px;color:var(--text3);margin-bottom:8px;">Klik kartu sumber, lalu klik zona yang tepat untuk mengklasifikasikannya!</p>
+    
+    <div class="sumber-grid" id="sumberGrid"></div>
+    
+    <div class="drop-zones">
+      <div class="drop-zone primer" id="zonePrimer" onclick="dropToZone('primer')">
+        <div class="drop-zone-title">📌 Sumber Primer</div>
+        <div id="primerItems" style="display:flex;flex-wrap:wrap;gap:5px;min-height:30px;"></div>
+      </div>
+      <div class="drop-zone sekunder" id="zoneSekunder" onclick="dropToZone('sekunder')">
+        <div class="drop-zone-title">📚 Sumber Sekunder</div>
+        <div id="sekunderItems" style="display:flex;flex-wrap:wrap;gap:5px;min-height:30px;"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-outline" onclick="resetSumber()">🔄 Ulangi</button>
+      <button class="btn btn-amber" onclick="cekSumber()">🔍 Periksa</button>
+      <span style="font-size:11px;color:var(--text3);" id="sumberScore">0/8 diklasifikasi</span>
+    </div>
+    <div id="sumberFeedback" class="infobox" style="display:none;margin-top:8px;"></div>
+  </div>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="card">
+      <div class="ch"><div class="ci rose">📌</div><div class="ct">Sumber Primer</div></div>
+      <p>Sumber yang dibuat langsung saat peristiwa terjadi atau oleh pelaku/saksi mata langsung.</p>
+      <ul class="olist">
+        <li>Dokumen asli, surat, diary</li>
+        <li>Artefak, benda peninggalan</li>
+        <li>Foto dan rekaman langsung</li>
+        <li>Kesaksian saksi mata</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci sky">📚</div><div class="ct">Sumber Sekunder</div></div>
+      <p>Sumber yang dibuat berdasarkan sumber primer, biasanya oleh pihak ketiga yang tidak hadir langsung.</p>
+      <ul class="olist">
+        <li>Buku sejarah dan ensiklopedia</li>
+        <li>Artikel ilmiah & jurnal</li>
+        <li>Dokumenter & film sejarah</li>
+        <li>Biografi yang ditulis orang lain</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 8: METODE SEJARAH ══════════════ -->
+<div id="page-metode" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 8 · Metode Sejarah</div>
+      <div class="h-title">Menjadi Sejarawan!</div>
+      <div class="h-desc">Pelajari langkah-langkah penelitian sejarah dan coba simulasinya</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">🧪</div>
+  </div>
+
+  <div class="two-col">
+    <!-- Flowchart -->
+    <div class="card" style="padding:10px 6px;">
+      <div class="ch" style="padding:0 8px;"><div class="ci sage">📋</div><div class="ct">Alur Metode Sejarah</div></div>
+      <p style="font-size:11.5px;color:var(--text3);padding:0 8px;margin-bottom:6px;">Klik setiap langkah untuk melihat penjelasannya!</p>
+      <div class="flowchart">
+        <div class="flow-step s1" onclick="toggleFlow(this)">
+          <div class="flow-step-num">1</div>
+          <div class="flow-step-content">
+            <div class="flow-step-name">Heuristik</div>
+            <div class="flow-step-desc">Tahap pengumpulan sumber sejarah dari berbagai tempat seperti arsip, museum, perpustakaan, maupun wawancara dengan narasumber.</div>
+          </div>
+          <span>📂</span>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step s2" onclick="toggleFlow(this)">
+          <div class="flow-step-num">2</div>
+          <div class="flow-step-content">
+            <div class="flow-step-name">Verifikasi / Kritik</div>
+            <div class="flow-step-desc">Proses menguji keaslian dan kebenaran sumber. Terdiri dari kritik ekstern (fisik sumber) dan kritik intern (isi sumber).</div>
+          </div>
+          <span>🔍</span>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step s3" onclick="toggleFlow(this)">
+          <div class="flow-step-num">3</div>
+          <div class="flow-step-content">
+            <div class="flow-step-name">Interpretasi</div>
+            <div class="flow-step-desc">Tahap menafsirkan dan menghubungkan fakta-fakta sejarah yang telah diverifikasi untuk menemukan makna dan hubungan antar peristiwa.</div>
+          </div>
+          <span>💭</span>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step s4" onclick="toggleFlow(this)">
+          <div class="flow-step-num">4</div>
+          <div class="flow-step-content">
+            <div class="flow-step-name">Historiografi</div>
+            <div class="flow-step-desc">Tahap penulisan sejarah berdasarkan fakta dan interpretasi yang telah dilakukan, disajikan secara sistematis dan ilmiah.</div>
+          </div>
+          <span>✍️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sejarawan Simulator -->
+    <div class="sejarawan-sim">
+      <div class="ch"><div class="ci lav">🎭</div><div class="ct">Simulasi: Jadilah Sejarawan!</div></div>
+      <p style="font-size:11.5px;color:var(--text3);margin-bottom:8px;">Ikuti langkah-langkah menjadi sejarawan sungguhan!</p>
+      
+      <!-- Step 1 -->
+      <div class="sim-step active" id="simS1">
+        <div class="infobox amber" style="margin-bottom:8px;">📂 <strong>Langkah 1: Heuristik</strong></div>
+        <div class="sim-q">Kamu ingin meneliti Peristiwa Proklamasi 1945. Langkah pertamamu adalah…</div>
+        <div class="sim-choices">
+          <div class="sim-choice" onclick="simAnswer(1,'a')">A. Langsung menulis buku tentang proklamasi</div>
+          <div class="sim-choice" onclick="simAnswer(1,'b')">B. Mengumpulkan dokumen, foto, dan wawancara pelaku</div>
+          <div class="sim-choice" onclick="simAnswer(1,'c')">C. Bertanya ke teman-teman tentang proklamasi</div>
+        </div>
+        <div class="sim-feedback" id="simFb1"></div>
+        <button class="btn btn-lav" style="margin-top:10px;display:none;" id="simNext1" onclick="simNext(2)">Lanjut ke Verifikasi →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="sim-step" id="simS2">
+        <div class="infobox sage" style="margin-bottom:8px;">🔍 <strong>Langkah 2: Verifikasi</strong></div>
+        <div class="sim-q">Kamu menemukan sebuah foto bertanggal 17 Agustus 1945. Cara memverifikasinya adalah…</div>
+        <div class="sim-choices">
+          <div class="sim-choice" onclick="simAnswer(2,'a')">A. Percaya saja karena fotonya terlihat tua</div>
+          <div class="sim-choice" onclick="simAnswer(2,'b')">B. Memeriksa keaslian kertas foto dan membandingkan dengan sumber lain</div>
+          <div class="sim-choice" onclick="simAnswer(2,'c')">C. Menggugurkan foto tersebut karena sudah sangat lama</div>
+        </div>
+        <div class="sim-feedback" id="simFb2"></div>
+        <button class="btn btn-lav" style="margin-top:10px;display:none;" id="simNext2" onclick="simNext(3)">Lanjut ke Interpretasi →</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="sim-step" id="simS3">
+        <div class="infobox sky" style="margin-bottom:8px;">💭 <strong>Langkah 3: Interpretasi</strong></div>
+        <div class="sim-q">Setelah mengumpulkan banyak fakta, kamu menemukan perbedaan versi cerita. Kamu harus…</div>
+        <div class="sim-choices">
+          <div class="sim-choice" onclick="simAnswer(3,'a')">A. Memilih cerita yang paling dramatis untuk tulisanmu</div>
+          <div class="sim-choice" onclick="simAnswer(3,'b')">B. Menganalisis dan menafsirkan fakta secara kritis berdasarkan konteks zaman</div>
+          <div class="sim-choice" onclick="simAnswer(3,'c')">C. Mengikuti versi yang paling banyak diceritakan orang</div>
+        </div>
+        <div class="sim-feedback" id="simFb3"></div>
+        <button class="btn btn-lav" style="margin-top:10px;display:none;" id="simNext3" onclick="simFinish()">🏆 Selesai Simulasi!</button>
+      </div>
+
+      <!-- Complete -->
+      <div class="sim-step" id="simComplete">
+        <div style="text-align:center;padding:16px;">
+          <div style="font-size:48px;margin-bottom:10px;">🏆</div>
+          <div style="font-family:'Lora',serif;font-size:18px;font-weight:700;color:var(--hdr1);margin-bottom:8px;">Sejarawan Muda!</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;">Kamu telah menyelesaikan simulasi metode sejarah. Kamu siap untuk melakukan penelitian sejarah sesungguhnya!</div>
+          <button class="btn btn-rose" onclick="resetSim()">🔄 Ulangi Simulasi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 9: FUNGSI SEJARAH ══════════════ -->
+<div id="page-fungsi" class="page">
+<div class="scroll">
+  <div class="hero">
+    <div>
+      <div class="h-label">Scene 9 · Fungsi Sejarah</div>
+      <div class="h-title">Mengapa Sejarah Penting?</div>
+      <div class="h-desc">Temukan manfaat sejarah dalam kehidupan sehari-hari</div>
+    </div>
+    <div style="font-size:clamp(28px,4vw,44px);">💡</div>
+  </div>
+
+  <div class="fungsi-grid" style="margin-bottom:8px;">
+    <div class="fungsi-card rose" onclick="showFungsiDetail('identitas')">
+      <div class="fungsi-icon">🏴</div>
+      <div class="fungsi-title">Identitas Bangsa</div>
+      <div class="fungsi-desc">Sejarah membentuk jati diri dan identitas suatu bangsa melalui warisan budaya dan perjuangan.</div>
+    </div>
+    <div class="fungsi-card amber" onclick="showFungsiDetail('pembelajaran')">
+      <div class="fungsi-icon">📖</div>
+      <div class="fungsi-title">Pembelajaran Masa Lalu</div>
+      <div class="fungsi-desc">Kesalahan masa lalu menjadi pelajaran agar tidak terulang di masa depan.</div>
+    </div>
+    <div class="fungsi-card sage" onclick="showFungsiDetail('inspirasi')">
+      <div class="fungsi-icon">✨</div>
+      <div class="fungsi-title">Sumber Inspirasi</div>
+      <div class="fungsi-desc">Kisah perjuangan para pahlawan menginspirasi generasi muda untuk berprestasi.</div>
+    </div>
+    <div class="fungsi-card sky" onclick="showFungsiDetail('ilmu')">
+      <div class="fungsi-icon">🔬</div>
+      <div class="fungsi-title">Pengembangan Ilmu</div>
+      <div class="fungsi-desc">Sejarah menjadi dasar pengembangan berbagai ilmu sosial seperti sosiologi dan antropologi.</div>
+    </div>
+    <div class="fungsi-card lav" onclick="showFungsiDetail('politik')">
+      <div class="fungsi-icon">🏛️</div>
+      <div class="fungsi-title">Pedoman Politik</div>
+      <div class="fungsi-desc">Pengalaman sejarah menjadi acuan dalam pengambilan keputusan politik suatu negara.</div>
+    </div>
+    <div class="fungsi-card peach" onclick="showFungsiDetail('budaya')">
+      <div class="fungsi-icon">🎭</div>
+      <div class="fungsi-title">Pelestarian Budaya</div>
+      <div class="fungsi-desc">Sejarah membantu melestarikan tradisi dan budaya lokal yang kaya dan berharga.</div>
+    </div>
+  </div>
+
+  <div class="refleksi-box">
+    <div class="ch"><div class="ci rose">🪞</div><div class="ct">Refleksi Higher-Order Thinking</div></div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:8px;">Sebutkan 1 pelajaran dari masa lalu yang paling penting bagi masa depanmu. Mengapa kamu memilih itu?</p>
+    <textarea class="refleksi-textarea" id="refleksiInput" placeholder="Contoh: Semangat persatuan para pahlawan mengajarkan saya bahwa…"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+      <button class="btn btn-rose" onclick="kirimRefleksi()">📝 Simpan Refleksi</button>
+    </div>
+    <div id="refleksiFeedback" style="display:none;margin-top:8px;" class="infobox lav"></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ PAGE 10: KUIS FINAL ══════════════ -->
+<div id="page-kuis" class="page">
+<div style="display:flex;flex-direction:column;flex:1;overflow:hidden;padding:8px 10px 10px;">
+  <div class="quiz-header-decor">
+    <div class="qhd-icon">🎮</div>
+    <div>
+      <div class="qhd-title">Final Quiz: Konsep Dasar Sejarah</div>
+      <div class="qhd-sub">10 soal pilihan ganda · Skor langsung muncul</div>
+    </div>
+    <div style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;">
+      <span style="font-size:10px;color:rgba(255,255,255,0.7);">Skor</span>
+      <span id="liveScore" style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:#fff;">0</span>
+    </div>
+  </div>
+
+  <div class="qnav-header">
+    <div class="qprog" id="qProg"></div>
+    <button class="btn btn-outline" style="padding:5px 12px;font-size:11px;" onclick="resetKuis()">🔄 Reset</button>
+  </div>
+
+  <div class="q-card">
+    <div class="qnum" id="qNum">SOAL 1 / 10</div>
+    <div class="qtext" id="qText"></div>
+    <ul class="opts" id="qOpts"></ul>
+    <div class="qfb" id="qFb"></div>
+  </div>
+
+  <div class="quiz-foot">
+    <button class="btn btn-outline" id="btnPrev" onclick="prevQ()" style="font-size:12px;padding:7px 14px;">← Prev</button>
+    <button class="btn btn-sky" id="btnNext" onclick="nextQ()" style="font-size:12px;padding:7px 14px;">Next →</button>
+    <button class="btn btn-sage" id="btnSubmit" onclick="submitKuis()" style="display:none;font-size:12px;padding:7px 14px;">🏁 Selesai!</button>
+    <span class="qcounter" id="qCounter">0/10 dijawab</span>
+  </div>
+</div>
+
+<!-- SCORE OVERLAY -->
+<div class="score-overlay" id="scoreOverlay">
+  <div class="score-box">
+    <div class="score-badge" id="scoreBadge">🥇</div>
+    <div class="score-big" id="scoreBig">0</div>
+    <div class="score-pct" id="scorePct">dari 10 soal</div>
+    <div class="score-grade" id="scoreGrade">Sejarawan Ahli!</div>
+    <div class="score-sub" id="scoreSub">Nilai kamu sangat memuaskan. Terus belajar sejarah!</div>
+    <div class="score-actions">
+      <button class="btn btn-outline" onclick="reviewKuis()">📋 Review</button>
+      <button class="btn btn-rose" onclick="resetKuis()">🔄 Ulangi</button>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- end #app -->
+
+<!-- FUNGSI DETAIL MODAL -->
+<div id="fungsiModal" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:16px;">
+  <div class="modal-box">
+    <div class="modal-emoji" id="fungsiModalIcon">💡</div>
+    <div class="modal-title" id="fungsiModalTitle">Fungsi Sejarah</div>
+    <div class="modal-desc" id="fungsiModalDesc">Penjelasan fungsi sejarah.</div>
+    <button class="btn btn-lav" onclick="closeFungsiModal()">Tutup</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+function show(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+function toggleNav(){
+  const nav=document.getElementById('mainNav');
+  const open=nav.classList.toggle('open');
+  document.getElementById('mL1').setAttribute('x2', open?'18':'21');
+  document.getElementById('mL3').setAttribute('x2', open?'18':'21');
+}
+function closeNav(){
+  document.getElementById('mainNav').classList.remove('open');
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('header')) closeNav();
+});
+
+/* ══════════════════════════════════════════
+   PAGE 1: OPENING - STARS & POLL
+══════════════════════════════════════════ */
+(function makeStars(){
+  const c=document.getElementById('tmStars');
+  for(let i=0;i<35;i++){
+    const s=document.createElement('div');
+    s.className='tm-star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*2+1).toFixed(1)}s;--del:${(Math.random()*2).toFixed(1)}s;`;
+    c.appendChild(s);
+  }
+})();
+
+const pollVotes=[0,0,0];
+const pollNames=['Zaman Kerajaan','Zaman Penjajahan','Zaman Kemerdekaan'];
+let pollDone=false;
+function vote(idx){
+  if(pollDone) return;
+  pollDone=true;
+  pollVotes[idx]+=5+(Math.floor(Math.random()*12)); // simulate classmates
+  pollVotes[(idx+1)%3]+=Math.floor(Math.random()*8)+2;
+  pollVotes[(idx+2)%3]+=Math.floor(Math.random()*6)+1;
+  const total=pollVotes.reduce((a,b)=>a+b,0);
+  [0,1,2].forEach(i=>{
+    const pct=Math.round(pollVotes[i]/total*100);
+    document.getElementById('bar'+i).style.width=pct+'%';
+    document.getElementById('pct'+i).textContent=pct+'%';
+    document.querySelectorAll('.poll-opt')[i].classList.toggle('selected',i===idx);
+  });
+  document.getElementById('pollChoice').textContent=pollNames[idx];
+  document.getElementById('pollResult').style.display='block';
+}
+
+/* ══════════════════════════════════════════
+   PAGE 2: DRAG & DROP DEFINISI
+══════════════════════════════════════════ */
+const defWords=[
+  {text:'Ilmu',color:'rose'},{text:'sejarah',color:'amber'},{text:'adalah',color:'sage'},
+  {text:'kajian',color:'sky'},{text:'peristiwa',color:'lav'},{text:'masa lalu',color:'peach'},
+  {text:'manusia',color:'rose'},{text:'secara',color:'amber'},{text:'kronologis',color:'sage'},
+  {text:'dan',color:'sky'},{text:'ilmiah',color:'lav'}
+];
+const correctOrder=['Ilmu','sejarah','adalah','kajian','peristiwa','masa lalu','manusia','secara','kronologis','dan','ilmiah'];
+let defBank=[...defWords];
+let defZoneWords=[];
+let defDragEl=null, defGhost=null;
+
+function renderWordBank(){
+  const wb=document.getElementById('wordBank');
+  wb.innerHTML='';
+  defBank.forEach((w,i)=>{
+    const el=document.createElement('span');
+    el.className=`word-chip ${w.color}`;
+    el.textContent=w.text;
+    el.dataset.word=w.text;
+    el.dataset.idx=i;
+    attachWordDrag(el,'bank');
+    wb.appendChild(el);
+  });
+}
+function renderDefZone(){
+  const z=document.getElementById('defZone');
+  z.innerHTML='';
+  if(defZoneWords.length===0){
+    z.innerHTML='<span style="color:var(--text3);font-size:12px;font-style:italic;">← Seret kata ke sini</span>';
+    return;
+  }
+  defZoneWords.forEach((w,i)=>{
+    const el=document.createElement('span');
+    el.className=`word-chip ${w.color}`;
+    el.textContent=w.text;
+    el.style.cursor='pointer';
+    el.onclick=()=>{ defBank.push(w); defZoneWords.splice(i,1); renderWordBank(); renderDefZone(); };
+    z.appendChild(el);
+  });
+}
+function attachWordDrag(el, from){
+  el.addEventListener('pointerdown', e=>{
+    e.preventDefault();
+    el.setPointerCapture(e.pointerId);
+    defDragEl={el, from, word:{text:el.dataset.word, color:el.className.split(' ')[1]}};
+    defGhost=el.cloneNode(true);
+    defGhost.style.cssText=`position:fixed;pointer-events:none;z-index:9999;opacity:0.85;transform:scale(1.1);box-shadow:0 6px 20px rgba(107,63,107,0.3);`;
+    document.body.appendChild(defGhost);
+    posDefGhost(e.clientX,e.clientY);
+    el.style.opacity='0.4';
+  });
+  el.addEventListener('pointermove', e=>{
+    if(!defDragEl) return;
+    e.preventDefault();
+    posDefGhost(e.clientX,e.clientY);
+  });
+  el.addEventListener('pointerup', e=>{
+    if(!defDragEl) return;
+    const zone=document.getElementById('defZone');
+    const r=zone.getBoundingClientRect();
+    if(e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom){
+      const w=defDragEl.word;
+      defZoneWords.push(w);
+      defBank=defBank.filter((b,i)=>i!==parseInt(el.dataset.idx)||b.text!==w.text);
+    }
+    if(defGhost){defGhost.remove();defGhost=null;}
+    el.style.opacity='1';
+    defDragEl=null;
+    renderWordBank(); renderDefZone();
+  });
+}
+function posDefGhost(x,y){
+  if(!defGhost) return;
+  defGhost.style.left=(x-30)+'px'; defGhost.style.top=(y-15)+'px';
+}
+function checkDef(){
+  const formed=defZoneWords.map(w=>w.text);
+  const correct=JSON.stringify(formed)===JSON.stringify(correctOrder);
+  const fb=document.getElementById('defFeedback');
+  fb.style.display='block';
+  if(correct){
+    fb.className='infobox sage';
+    fb.innerHTML='✅ <strong>Benar!</strong> Kamu berhasil menyusun definisi sejarah dengan tepat! <em>"Ilmu sejarah adalah kajian peristiwa masa lalu manusia secara kronologis dan ilmiah."</em>';
+  } else {
+    fb.className='infobox rose';
+    fb.innerHTML='❌ <strong>Belum tepat.</strong> Coba urutkan lagi! Pikirkan: apa → itu → proses → objek → cara.';
+  }
+}
+function resetDef(){
+  defBank=[...defWords]; defZoneWords=[];
+  document.getElementById('defFeedback').style.display='none';
+  renderWordBank(); renderDefZone();
+}
+document.addEventListener('DOMContentLoaded',()=>{ renderWordBank(); renderDefZone(); });
+
+/* ══════════════════════════════════════════
+   PAGE 3: HOTSPOT & MINI GAME
+══════════════════════════════════════════ */
+const hsFound={manusia:false,ruang:false,waktu:false};
+function showHotspot(key){
+  const pop=document.getElementById('pop-'+key);
+  const chip=document.getElementById('chip-'+key);
+  // Hide all first
+  document.querySelectorAll('.hs-popup').forEach(p=>p.classList.remove('show'));
+  pop.classList.add('show');
+  hsFound[key]=true;
+  chip.style.opacity='1';
+  setTimeout(()=>pop.classList.remove('show'),3000);
+}
+
+const mgQuestions=[
+  {q:'Perang Diponegoro (1825-1830) melawan penjajah Belanda', ans:'ya', fb:'✅ Benar! Ini adalah peristiwa sejarah yang nyata, melibatkan manusia, ruang (Jawa), dan waktu (1825-1830).'},
+  {q:'Kamu bermimpi pergi ke zaman dinosaurus semalam', ans:'tidak', fb:'✅ Benar! Mimpi tidak dapat dijadikan fakta sejarah karena tidak dapat diverifikasi.'},
+  {q:'Proklamasi Kemerdekaan Indonesia 17 Agustus 1945', ans:'ya', fb:'✅ Benar! Ini peristiwa sejarah monumental yang terdokumentasi dengan baik.'},
+  {q:'Rencana masa depan pembangunan IKN Nusantara', ans:'tidak', fb:'✅ Benar! Peristiwa yang belum terjadi belum bisa disebut sejarah.'},
+  {q:'Letusan Gunung Tambora tahun 1815 yang mengubah iklim dunia', ans:'ya', fb:'✅ Benar! Peristiwa alam bersejarah yang berdampak besar bagi manusia.'},
+  {q:'Legenda Si Pitung yang belum terbukti secara historis', ans:'tidak', fb:'✅ Benar! Legenda membutuhkan bukti historis sebelum dapat dianggap fakta sejarah.'},
+];
+let mgIdx=0, mgCorrect=0, mgTotal=0, mgAnswered=false;
+
+function loadMg(){
+  const q=mgQuestions[mgIdx];
+  document.getElementById('mgQ').textContent=q.q;
+  document.getElementById('mgResult').className='mg-result';
+  document.getElementById('mgResult').style.display='none';
+  document.querySelectorAll('.mg-ans').forEach(b=>b.classList.remove('sel'));
+  mgAnswered=false;
+}
+function answerMg(a){
+  if(mgAnswered) return;
+  mgAnswered=true; mgTotal++;
+  const q=mgQuestions[mgIdx];
+  const correct=a===q.ans;
+  if(correct) mgCorrect++;
+  const r=document.getElementById('mgResult');
+  r.className='mg-result on '+(correct?'ok':'bad');
+  r.innerHTML=q.fb+(correct?'':' <br>Jawaban yang tepat: <strong>'+(q.ans==='ya'?'YA ✅':'TIDAK ❌')+'</strong>');
+  document.querySelector('.mg-ans.'+a).classList.add('sel');
+  document.getElementById('mgScore').textContent=`Skor: ${mgCorrect}/${mgTotal}`;
+}
+function nextMg(){
+  mgIdx=(mgIdx+1)%mgQuestions.length;
+  loadMg();
+}
+loadMg();
+
+/* ══════════════════════════════════════════
+   PAGE 4: TIMELINE & KONSEP WAKTU
+══════════════════════════════════════════ */
+const eras=[
+  {name:'Zaman Prasejarah',period:'... – 400 M',desc:'Manusia hidup berpindah-pindah (nomaden). Belum ada tulisan. Sejarah diketahui dari fosil, artefak, dan lukisan gua di Sulawesi.'},
+  {name:'Zaman Hindu-Buddha',period:'400 M – 1500 M',desc:'Kerajaan-kerajaan besar berdiri: Sriwijaya (perdagangan maritim), Majapahit (kekuatan terbesar). Pengaruh agama Hindu dan Buddha sangat kuat.'},
+  {name:'Zaman Islam',period:'1200 M – 1800 M',desc:'Islam masuk melalui jalur perdagangan. Kerajaan Islam berkembang pesat: Demak, Mataram, Ternate, Tidore, Aceh. Budaya Nusantara berbaur dengan ajaran Islam.'},
+  {name:'Zaman Kolonial',period:'1511 M – 1945 M',desc:'Portugis, VOC, Belanda, lalu Jepang menjajah Nusantara. Perlawanan rakyat terus terjadi hingga puncaknya adalah Proklamasi 17 Agustus 1945.'},
+  {name:'Zaman Modern',period:'1945 M – Sekarang',desc:'Indonesia merdeka! Era Soekarno, Soeharto, hingga Reformasi 1998. Indonesia terus berkembang menjadi negara demokratis dan membangun di berbagai bidang.'},
+];
+function updateTimeline(v){
+  const era=eras[v];
+  document.getElementById('eraName').textContent=era.name;
+  document.getElementById('eraPeriod').textContent=era.period;
+  document.getElementById('eraDesc').textContent=era.desc;
+}
+
+function toggleKonsep(el){
+  const allCards=document.querySelectorAll('.konsep-card');
+  const wasActive=el.classList.contains('expanded');
+  allCards.forEach(c=>{ c.classList.remove('expanded'); c.style.gridRow=''; });
+  if(!wasActive){ el.classList.add('expanded'); }
+}
+
+const kwQuestions=[
+  {q:'Mencatat urutan: Kerajaan Kutai berdiri → Sriwijaya berdiri → Majapahit berdiri.', ans:'kronologi',fb:'Mengurutkan berdasarkan waktu = Kronologi ✅'},
+  {q:'Membagi sejarah Indonesia ke dalam: Prasejarah, Hindu-Buddha, Islam, Kolonial, Modern.', ans:'periodisasi',fb:'Membagi ke dalam periode = Periodisasi ✅'},
+  {q:'Menganalisis perkembangan sistem pemerintahan Indonesia dari 1945 hingga 2024.', ans:'diakronik',fb:'Menelusuri perjalanan waktu panjang = Diakronik ✅'},
+  {q:'Mengkaji kondisi sosial-ekonomi Indonesia secara menyeluruh pada tahun 1998 saja.', ans:'sinkronik',fb:'Mengkaji mendalam pada satu waktu tertentu = Sinkronik ✅'},
+  {q:'Mengurutkan peristiwa: Boedi Oetomo (1908) → Sumpah Pemuda (1928) → Proklamasi (1945).', ans:'kronologi',fb:'Urutan kejadian berdasarkan waktu = Kronologi ✅'},
+];
+let kwIdx=0, kwCorrect=0, kwTotal=0;
+function loadKW(){
+  document.getElementById('kwQ').textContent=kwQuestions[kwIdx].q;
+  document.getElementById('kwFeedback').style.display='none';
+}
+function answerKW(a){
+  kwTotal++;
+  const q=kwQuestions[kwIdx];
+  const correct=a===q.ans;
+  if(correct) kwCorrect++;
+  const fb=document.getElementById('kwFeedback');
+  fb.style.display='block';
+  fb.className='infobox '+(correct?'sage':'rose');
+  fb.innerHTML=correct?'✅ '+q.fb:'❌ Bukan itu. '+q.fb;
+  document.getElementById('kwScore').textContent=`${kwCorrect}/${kwTotal} benar`;
+}
+function nextKW(){
+  kwIdx=(kwIdx+1)%kwQuestions.length;
+  loadKW();
+}
+loadKW();
+
+/* ══════════════════════════════════════════
+   PAGE 5: MATCHING & BENAR/SALAH
+══════════════════════════════════════════ */
+const matchData=[
+  {term:'Empiris',def:'Berdasarkan bukti & fakta'},
+  {term:'Objektif',def:'Tanpa pengaruh perasaan'},
+  {term:'Unik',def:'Tidak pernah terjadi sama persis'},
+  {term:'Kausalitas',def:'Hubungan sebab-akibat'},
+];
+let matchSelected=null, matchDone=0;
+const matchColors=['rose','amber','sage','sky','lav','peach'];
+
+function renderMatch(){
+  const terms=[...matchData].sort(()=>Math.random()-0.5);
+  const defs=[...matchData].sort(()=>Math.random()-0.5);
+  const tc=document.getElementById('matchTerms');
+  const dc=document.getElementById('matchDefs');
+  tc.innerHTML=''; dc.innerHTML='';
+  terms.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='match-item';
+    el.textContent=d.term;
+    el.dataset.key=d.term;
+    el.dataset.type='term';
+    el.style.borderColor=`var(--${matchColors[i]})`;
+    el.onclick=()=>clickMatch(el);
+    tc.appendChild(el);
+  });
+  defs.forEach((d,i)=>{
+    const el=document.createElement('div');
+    el.className='match-item';
+    el.textContent=d.def;
+    el.dataset.key=d.term;
+    el.dataset.type='def';
+    el.style.borderColor=`var(--${matchColors[i]})`;
+    el.onclick=()=>clickMatch(el);
+    dc.appendChild(el);
+  });
+}
+function clickMatch(el){
+  if(el.classList.contains('matched')) return;
+  if(!matchSelected){
+    document.querySelectorAll('.match-item.selected').forEach(e=>e.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected=el;
+  } else {
+    const a=matchSelected, b=el;
+    if(a===b){ a.classList.remove('selected'); matchSelected=null; return; }
+    if(a.dataset.type===b.dataset.type){ a.classList.remove('selected'); el.classList.add('selected'); matchSelected=el; return; }
+    if(a.dataset.key===b.dataset.key){
+      a.classList.remove('selected'); a.classList.add('matched');
+      b.classList.add('matched');
+      matchDone++;
+      document.getElementById('matchScore').textContent=`${matchDone}/4 cocok`;
+      if(matchDone===4) setTimeout(()=>showModal('🎉','Sempurna!','Kamu berhasil mencocokkan semua istilah dengan tepat! Kamu sudah memahami ciri-ciri ilmu sejarah.'),400);
+    } else {
+      a.classList.add('wrong-flash'); b.classList.add('wrong-flash');
+      setTimeout(()=>{ a.classList.remove('wrong-flash','selected'); b.classList.remove('wrong-flash'); },400);
+    }
+    matchSelected=null;
+  }
+}
+function resetMatch(){
+  matchSelected=null; matchDone=0;
+  document.getElementById('matchScore').textContent='0/4 cocok';
+  renderMatch();
+}
+renderMatch();
+
+const tfQuestions=[
+  {q:'Sejarah selalu berulang dengan cara yang persis sama.',ans:false,fb:'SALAH. Sejarah tidak pernah berulang dengan cara persis sama (bersifat unik).'},
+  {q:'Ilmu sejarah mengkaji peristiwa masa lalu manusia secara kronologis.',ans:true,fb:'BENAR. Itulah definisi dasar ilmu sejarah.'},
+  {q:'Seorang sejarawan boleh mengubah fakta agar ceritanya lebih menarik.',ans:false,fb:'SALAH. Sejarawan wajib objektif dan empiris, tidak boleh memanipulasi fakta.'},
+  {q:'Kausalitas berarti setiap peristiwa sejarah memiliki sebab dan akibat.',ans:true,fb:'BENAR. Konsep kausalitas adalah ciri penting ilmu sejarah.'},
+  {q:'Mitos dan legenda langsung bisa dijadikan sumber sejarah yang valid.',ans:false,fb:'SALAH. Mitos dan legenda perlu diverifikasi dan didukung bukti arkeologis atau tertulis.'},
+];
+let tfIdx=0, tfCorrect=0, tfTotal=0, tfAnswered=false;
+function loadTF(){
+  document.getElementById('tfQ').textContent=tfQuestions[tfIdx].q;
+  document.getElementById('tfFeedback').style.display='none';
+  document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('sel'));
+  tfAnswered=false;
+}
+function answerTF(v){
+  if(tfAnswered) return;
+  tfAnswered=true; tfTotal++;
+  const q=tfQuestions[tfIdx];
+  const correct=v===q.ans;
+  if(correct) tfCorrect++;
+  const fb=document.getElementById('tfFeedback');
+  fb.style.display='block';
+  fb.className='infobox '+(correct?'sage':'rose');
+  fb.innerHTML=(correct?'✅ ':'❌ ')+q.fb;
+  document.querySelector(v?'.tf-btn.benar':'.tf-btn.salah').classList.add('sel');
+  document.getElementById('tfScore').textContent=`${tfCorrect}/${tfTotal}`;
+}
+function nextTF(){
+  tfIdx=(tfIdx+1)%tfQuestions.length;
+  loadTF();
+}
+loadTF();
+
+/* ══════════════════════════════════════════
+   PAGE 6: COMPARE SLIDER
+══════════════════════════════════════════ */
+(function initCompare(){
+  const wrap=document.getElementById('compareWrap');
+  const overlay=document.getElementById('compareOverlay');
+  const divider=document.getElementById('compareDivider');
+  const handle=document.getElementById('compareHandle');
+  let dragging=false;
+  function setPos(clientX){
+    const r=wrap.getBoundingClientRect();
+    let pct=Math.max(0,Math.min(100,(clientX-r.left)/r.width*100));
+    overlay.style.width=pct+'%';
+    divider.style.left=pct+'%';
+    handle.style.left=pct+'%';
+  }
+  handle.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;handle.setPointerCapture(e.pointerId);});
+  handle.addEventListener('pointermove',e=>{if(!dragging)return;e.preventDefault();setPos(e.clientX);});
+  handle.addEventListener('pointerup',()=>dragging=false);
+  handle.addEventListener('pointercancel',()=>dragging=false);
+  // Also allow click on wrap
+  wrap.addEventListener('click',e=>setPos(e.clientX));
+})();
+
+// Perubahan & Keberlanjutan items
+(function renderPK(){
+  const p=[
+    {icon:'💻',label:'Teknologi belajar (digital)'},
+    {icon:'🏫',label:'Desain & fasilitas gedung'},
+    {icon:'📱',label:'Media pembelajaran'},
+    {icon:'👔',label:'Kurikulum & metode ajar'},
+  ];
+  const k=[
+    {icon:'📚',label:'Semangat menuntut ilmu'},
+    {icon:'🤝',label:'Hubungan guru-murid'},
+    {icon:'🧠',label:'Tujuan pendidikan'},
+    {icon:'🌱',label:'Nilai moral & karakter'},
+  ];
+  function mkItem(d,color){
+    return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--${color}-bg);border:1px solid var(--${color});font-size:12.5px;color:var(--${color}-d);font-weight:600;"><span>${d.icon}</span>${d.label}</div>`;
+  }
+  document.getElementById('perubahanItems').innerHTML=p.map(d=>mkItem(d,'rose')).join('');
+  document.getElementById('keberlanjutanItems').innerHTML=k.map(d=>mkItem(d,'sage')).join('');
+})();
+
+function kirimDiskusi(){
+  const v=document.getElementById('diskusiInput').value.trim();
+  if(!v){alert('Tulis pendapatmu terlebih dahulu!');return;}
+  const fb=document.getElementById('diskusiFeedback');
+  fb.style.display='block';
+  fb.innerHTML='✅ <strong>Pendapatmu sudah tersimpan!</strong> Jawaban yang bagus! Pemikiran kritis seperti ini sangat penting dalam memahami sejarah. Guru akan membahas jawaban terbaik bersama-sama.';
+}
+
+/* ══════════════════════════════════════════
+   PAGE 7: SUMBER SEJARAH - DETECTIVE
+══════════════════════════════════════════ */
+const sumberData=[
+  {id:'s1',icon:'📸',label:'Foto Proklamasi 1945',type:'primer'},
+  {id:'s2',icon:'📜',label:'Teks Proklamasi Asli',type:'primer'},
+  {id:'s3',icon:'📔',label:'Buku Sejarah Indonesia',type:'sekunder'},
+  {id:'s4',icon:'🎖️',label:'Medali Perang Asli',type:'primer'},
+  {id:'s5',icon:'📰',label:'Koran Jaman Penjajahan',type:'primer'},
+  {id:'s6',icon:'📺',label:'Film Dokumenter',type:'sekunder'},
+  {id:'s7',icon:'📖',label:'Ensiklopedia Sejarah',type:'sekunder'},
+  {id:'s8',icon:'💌',label:'Surat Asli Soekarno',type:'primer'},
+];
+let sumberSelected=null, sumberPlaced={};
+
+function renderSumber(){
+  const grid=document.getElementById('sumberGrid');
+  grid.innerHTML='';
+  sumberData.forEach(s=>{
+    if(sumberPlaced[s.id]) return;
+    const el=document.createElement('div');
+    el.className='sumber-card';
+    el.dataset.id=s.id;
+    el.innerHTML=`<span class="sumber-icon">${s.icon}</span><div class="sumber-label">${s.label}</div>`;
+    el.onclick=()=>selectSumber(s.id,el);
+    grid.appendChild(el);
+  });
+  document.getElementById('sumberScore').textContent=`${Object.keys(sumberPlaced).length}/8 diklasifikasi`;
+}
+function selectSumber(id,el){
+  document.querySelectorAll('.sumber-card').forEach(c=>c.style.outline='');
+  if(sumberSelected===id){ sumberSelected=null; return; }
+  sumberSelected=id;
+  el.style.outline='2px solid var(--hdr1)';
+}
+function dropToZone(zone){
+  if(!sumberSelected) return;
+  const s=sumberData.find(x=>x.id===sumberSelected);
+  if(!s) return;
+  sumberPlaced[sumberSelected]={...s, zone};
+  const container=zone==='primer'?document.getElementById('primerItems'):document.getElementById('sekunderItems');
+  const chip=document.createElement('div');
+  chip.style.cssText=`padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;background:${zone==='primer'?'var(--rose-bg)':'var(--sky-bg)'};border:1px solid ${zone==='primer'?'var(--rose)':'var(--sky)'};color:${zone==='primer'?'var(--rose-d)':'var(--sky-d)'};`;
+  chip.textContent=s.icon+' '+s.label;
+  chip.onclick=()=>{ delete sumberPlaced[s.id]; chip.remove(); sumberSelected=null; renderSumber(); };
+  container.appendChild(chip);
+  sumberSelected=null;
+  renderSumber();
+}
+function cekSumber(){
+  const errors=Object.values(sumberPlaced).filter(s=>s.zone!==s.type).length;
+  const total=Object.keys(sumberPlaced).length;
+  const fb=document.getElementById('sumberFeedback');
+  fb.style.display='block';
+  if(total<8){ fb.className='infobox amber'; fb.innerHTML='⚠️ Masih ada '+(sumberData.length-total)+' sumber yang belum diklasifikasi. Klik sumber lalu klik zona yang tepat!'; return; }
+  if(errors===0){ fb.className='infobox sage'; fb.innerHTML='🎉 <strong>Selamat, Detektif Sejarah!</strong> Semua sumber berhasil diklasifikasi dengan benar!'; }
+  else { fb.className='infobox rose'; fb.innerHTML=`❌ ${errors} sumber salah klasifikasi. Ingat: Primer = langsung dari peristiwa. Sekunder = hasil analisis/interpretasi.`; }
+}
+function resetSumber(){
+  sumberPlaced={}; sumberSelected=null;
+  document.getElementById('primerItems').innerHTML='';
+  document.getElementById('sekunderItems').innerHTML='';
+  document.getElementById('sumberFeedback').style.display='none';
+  renderSumber();
+}
+renderSumber();
+
+/* ══════════════════════════════════════════
+   PAGE 8: METODE - FLOWCHART & SIMULASI
+══════════════════════════════════════════ */
+function toggleFlow(el){
+  const wasExp=el.classList.contains('expanded');
+  document.querySelectorAll('.flow-step').forEach(f=>f.classList.remove('expanded'));
+  if(!wasExp) el.classList.add('expanded');
+}
+const simAnswers={1:'b',2:'b',3:'b'};
+const simFeedbacks={
+  1:{b:'✅ Tepat! Mengumpulkan sumber adalah langkah pertama (Heuristik). Tanpa sumber, penelitian sejarah tidak bisa dimulai.',a:'❌ Menulis tanpa mengumpulkan sumber terlebih dahulu bukan metode ilmiah.',c:'❌ Bertanya tanpa data formal bukan langkah metodologis yang tepat.'},
+  2:{b:'✅ Tepat! Memeriksa fisik dan membandingkan dengan sumber lain adalah cara verifikasi yang benar (Kritik Ekstern & Intern).',a:'❌ Jangan percaya begitu saja! Sumber palsu bisa menyesatkan sejarah.',c:'❌ Tidak semua sumber lama tidak valid. Perlu verifikasi yang cermat.'},
+  3:{b:'✅ Tepat! Menganalisis fakta secara kritis berdasarkan konteks adalah cara interpretasi yang benar.',a:'❌ Drama bukan kriteria utama sejarah. Objektivitas lebih penting.',c:'❌ Popularitas tidak menjamin kebenaran fakta sejarah.'},
+};
+function simAnswer(step, choice){
+  const correct=choice===simAnswers[step];
+  const fb=document.getElementById('simFb'+step);
+  fb.className='sim-feedback on '+(correct?'ok':'bad');
+  fb.innerHTML=simFeedbacks[step][choice];
+  if(correct){
+    const nextBtn=document.getElementById('simNext'+step);
+    if(nextBtn) nextBtn.style.display='inline-flex';
+  }
+  document.querySelectorAll('#simS'+step+' .sim-choice').forEach(c=>c.style.pointerEvents='none');
+}
+function simNext(next){
+  document.querySelectorAll('.sim-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('simS'+next).classList.add('active');
+}
+function simFinish(){
+  document.querySelectorAll('.sim-step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('simComplete').classList.add('active');
+}
+function resetSim(){
+  document.querySelectorAll('.sim-step').forEach(s=>{ s.classList.remove('active'); });
+  document.querySelectorAll('.sim-feedback').forEach(f=>{ f.className='sim-feedback'; });
+  document.querySelectorAll('.sim-choice').forEach(c=>c.style.pointerEvents='');
+  ['simNext1','simNext2','simNext3'].forEach(id=>{ const el=document.getElementById(id); if(el) el.style.display='none'; });
+  document.getElementById('simS1').classList.add('active');
+}
+
+/* ══════════════════════════════════════════
+   PAGE 9: FUNGSI SEJARAH
+══════════════════════════════════════════ */
+const fungsiDetails={
+  identitas:{icon:'🏴',title:'Sejarah & Identitas Bangsa',desc:'Sejarah membentuk siapa kita sebagai bangsa. Perjuangan para pahlawan, nilai-nilai Pancasila, dan tradisi leluhur membentuk karakter dan identitas bangsa Indonesia yang kita banggakan hari ini. Tanpa sejarah, kita kehilangan akar dan jati diri.'},
+  pembelajaran:{icon:'📖',title:'Pembelajaran dari Masa Lalu',desc:'"Historia vitae magistra" – sejarah adalah guru kehidupan. Kegagalan VOC dalam memerintah Nusantara, tragedi kolonialisme, konflik sosial – semua menjadi pelajaran agar kita tidak mengulangi kesalahan serupa di masa depan.'},
+  inspirasi:{icon:'✨',title:'Sumber Inspirasi Generasi Muda',desc:'Cut Nyak Dien berjuang hingga tua. Soekarno memimpin dengan gagah berani. R.A. Kartini memperjuangkan pendidikan perempuan. Kisah-kisah ini adalah bahan bakar semangat bagi generasi muda untuk meraih prestasi.'},
+  ilmu:{icon:'🔬',title:'Dasar Pengembangan Ilmu',desc:'Sejarah menjadi fondasi berbagai ilmu sosial lainnya. Sosiologi menggunakan data sejarah untuk memahami masyarakat. Antropologi menelusuri asal-usul budaya. Ekonomi belajar dari kebijakan ekonomi masa lalu. Sejarah adalah ibu segala ilmu sosial.'},
+  politik:{icon:'🏛️',title:'Pedoman Kebijakan Politik',desc:'Para pemimpin negara selalu mempelajari sejarah sebelum membuat keputusan besar. Konstitusi Indonesia lahir dari pengalaman pahit penjajahan. Kebijakan luar negeri dibentuk oleh pelajaran dari hubungan internasional masa lalu.'},
+  budaya:{icon:'🎭',title:'Pelestarian Warisan Budaya',desc:'Batik, wayang, gamelan, tari tradisional – semua adalah warisan sejarah yang harus dijaga. Dengan mempelajari sejarah, kita memahami nilai dan makna di balik setiap warisan budaya, sehingga mampu melestarikannya untuk generasi mendatang.'},
+};
+function showFungsiDetail(key){
+  const d=fungsiDetails[key];
+  document.getElementById('fungsiModalIcon').textContent=d.icon;
+  document.getElementById('fungsiModalTitle').textContent=d.title;
+  document.getElementById('fungsiModalDesc').textContent=d.desc;
+  document.getElementById('fungsiModal').style.display='flex';
+}
+function closeFungsiModal(){ document.getElementById('fungsiModal').style.display='none'; }
+document.getElementById('fungsiModal').addEventListener('click',e=>{ if(e.target===document.getElementById('fungsiModal')) closeFungsiModal(); });
+
+function kirimRefleksi(){
+  const v=document.getElementById('refleksiInput').value.trim();
+  if(!v){alert('Tulis refleksimu terlebih dahulu!');return;}
+  const fb=document.getElementById('refleksiFeedback');
+  fb.style.display='block';
+  fb.innerHTML='✨ <strong>Refleksi tersimpan!</strong> Pemikiran mendalam seperti ini menunjukkan kamu sudah berpikir tingkat tinggi (HOTS). Terus kembangkan kemampuan analisis sejarahmu!';
+}
+
+/* ══════════════════════════════════════════
+   PAGE 10: FINAL QUIZ
+══════════════════════════════════════════ */
+const quizData=[
+  {q:'Ilmu yang mengkaji peristiwa masa lalu manusia secara kronologis dan ilmiah disebut…',opts:['Ilmu Geografi','Ilmu Sejarah','Ilmu Sosiologi','Ilmu Arkeologi'],ans:1,fb:'Ilmu Sejarah adalah kajian peristiwa masa lalu manusia secara kronologis dan ilmiah.'},
+  {q:'Tiga unsur utama dalam ilmu sejarah adalah…',opts:['Manusia, Ruang, dan Waktu','Manusia, Bahasa, dan Budaya','Alam, Manusia, dan Teknologi','Waktu, Tempat, dan Kejadian'],ans:0,fb:'Setiap peristiwa sejarah pasti melibatkan Manusia (pelaku), Ruang (tempat), dan Waktu (kapan).'},
+  {q:'Cara berpikir sejarah yang menelusuri perkembangan peristiwa dalam jangka waktu panjang disebut…',opts:['Sinkronik','Periodisasi','Diakronik','Kronologi'],ans:2,fb:'Diakronik = memanjang dalam waktu, mengikuti perkembangan dari masa ke masa.'},
+  {q:'Foto asli yang diambil langsung saat Proklamasi 17 Agustus 1945 termasuk sumber…',opts:['Sumber Sekunder','Sumber Tersier','Sumber Primer','Sumber Tersier'],ans:2,fb:'Sumber Primer = dibuat langsung saat peristiwa berlangsung oleh saksi/pelaku.'},
+  {q:'Langkah pertama dalam metode penelitian sejarah adalah…',opts:['Historiografi','Interpretasi','Verifikasi','Heuristik'],ans:3,fb:'Heuristik adalah langkah pertama: mengumpulkan sumber-sumber sejarah.'},
+  {q:'Ciri ilmu sejarah yang menyatakan bahwa setiap peristiwa tidak pernah terjadi dua kali persis sama adalah…',opts:['Empiris','Objektif','Unik','Kausalitas'],ans:2,fb:'Unik = setiap peristiwa sejarah bersifat khas dan tidak berulang secara identik.'},
+  {q:'Pembagian sejarah ke dalam periode-periode seperti Zaman Prasejarah, Hindu-Buddha, dan Modern disebut…',opts:['Kronologi','Periodisasi','Diakronik','Sinkronik'],ans:1,fb:'Periodisasi = membagi waktu sejarah ke dalam periode berdasarkan ciri khas tertentu.'},
+  {q:'Proses menguji keaslian dan kebenaran sumber sejarah disebut…',opts:['Heuristik','Historiografi','Verifikasi/Kritik','Interpretasi'],ans:2,fb:'Verifikasi/Kritik = tahap pengujian keaslian sumber, terdiri dari kritik ekstern dan intern.'},
+  {q:'Fungsi sejarah yang membantu membentuk jati diri dan rasa bangga sebagai warga negara disebut…',opts:['Fungsi Inspiratif','Fungsi Identitas','Fungsi Ilmiah','Fungsi Edukatif'],ans:1,fb:'Fungsi Identitas: sejarah membentuk siapa kita, dari mana asal kita sebagai bangsa.'},
+  {q:'Buku sejarah yang ditulis oleh seorang akademisi berdasarkan penelitian dokumen-dokumen lama termasuk sumber…',opts:['Sumber Primer','Sumber Asli','Sumber Sekunder','Sumber Arkeologis'],ans:2,fb:'Sumber Sekunder = dibuat berdasarkan sumber primer, oleh pihak yang tidak hadir langsung.'},
+];
+let qIdx=0, qAnswers={}, qScore=0;
+
+function renderQuiz(){
+  const q=quizData[qIdx];
+  document.getElementById('qNum').textContent=`SOAL ${qIdx+1} / ${quizData.length}`;
+  document.getElementById('qText').textContent=q.q;
+  const opts=document.getElementById('qOpts');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const li=document.createElement('li');
+    li.className='opt';
+    if(qAnswers[qIdx]!==undefined){
+      if(i===q.ans) li.classList.add('correct');
+      else if(i===qAnswers[qIdx]) li.classList.add('wrong');
+    } else if(qAnswers[qIdx]===i) li.classList.add('sel');
+    li.innerHTML=`<input type="radio" name="q${qIdx}" ${qAnswers[qIdx]===i?'checked':''}> ${o}`;
+    li.onclick=()=>selectOpt(i);
+    opts.appendChild(li);
+  });
+  const fb=document.getElementById('qFb');
+  if(qAnswers[qIdx]!==undefined){
+    fb.className='qfb on '+(qAnswers[qIdx]===q.ans?'ok':'bad');
+    fb.textContent=(qAnswers[qIdx]===q.ans?'✅ ':'❌ ')+q.fb;
+  } else { fb.className='qfb'; }
+  // Prog dots
+  const prog=document.getElementById('qProg');
+  prog.innerHTML='';
+  quizData.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='qprog-dot'+(i===qIdx?' current':qAnswers[i]!==undefined?' answered':'');
+    d.textContent=i+1;
+    d.onclick=()=>{ qIdx=i; renderQuiz(); };
+    prog.appendChild(d);
+  });
+  const answered=Object.keys(qAnswers).length;
+  document.getElementById('qCounter').textContent=`${answered}/${quizData.length} dijawab`;
+  document.getElementById('liveScore').textContent=qScore;
+  document.getElementById('btnPrev').disabled=qIdx===0;
+  document.getElementById('btnNext').style.display=qIdx<quizData.length-1?'':'none';
+  document.getElementById('btnSubmit').style.display=qIdx===quizData.length-1?'':'none';
+}
+function selectOpt(i){
+  if(qAnswers[qIdx]!==undefined) return;
+  const correct=i===quizData[qIdx].ans;
+  qAnswers[qIdx]=i;
+  if(correct) qScore++;
+  renderQuiz();
+}
+function prevQ(){ if(qIdx>0){ qIdx--; renderQuiz(); } }
+function nextQ(){ if(qIdx<quizData.length-1){ qIdx++; renderQuiz(); } }
+function submitKuis(){
+  const unanswered=quizData.length-Object.keys(qAnswers).length;
+  if(unanswered>0 && !confirm(`Masih ada ${unanswered} soal belum dijawab. Tetap selesai?`)) return;
+  showScoreOverlay();
+}
+function showScoreOverlay(){
+  const pct=Math.round(qScore/quizData.length*100);
+  let badge='🥇',grade='Sejarawan Ahli!',sub='Nilai kamu sangat memuaskan. Kamu menguasai konsep dasar sejarah!';
+  if(pct<60){ badge='📚'; grade='Sejarawan Pemula'; sub='Jangan menyerah! Baca materi lagi dan coba kembali.'; }
+  else if(pct<80){ badge='⭐'; grade='Ahli Kronologi'; sub='Bagus! Sedikit lagi kamu bisa mencapai nilai sempurna.'; }
+  document.getElementById('scoreBadge').textContent=badge;
+  document.getElementById('scoreBig').textContent=qScore;
+  document.getElementById('scorePct').textContent=`dari ${quizData.length} soal (${pct}%)`;
+  document.getElementById('scoreGrade').textContent=grade;
+  document.getElementById('scoreSub').textContent=sub;
+  document.getElementById('scoreOverlay').classList.add('on');
+}
+function reviewKuis(){ document.getElementById('scoreOverlay').classList.remove('on'); qIdx=0; renderQuiz(); }
+function resetKuis(){
+  qIdx=0; qAnswers={}; qScore=0;
+  document.getElementById('scoreOverlay').classList.remove('on');
+  renderQuiz();
+}
+renderQuiz();
+
+/* ══════════════════════════════════════════
+   GENERIC MODAL
+══════════════════════════════════════════ */
+function showModal(emoji, title, desc){
+  const ov=document.createElement('div');
+  ov.className='modal-ov';
+  ov.innerHTML=`<div class="modal-box"><div class="modal-emoji">${emoji}</div><div class="modal-title">${title}</div><div class="modal-desc">${desc}</div><button class="btn btn-rose" onclick="this.closest('.modal-ov').remove()">Tutup</button></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{ if(e.target===ov) ov.remove(); });
+}
+</script>
+</body>
+</html>
